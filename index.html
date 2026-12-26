@@ -113,22 +113,558 @@
             </div>
           </div>
 
-          <!-- Editorial Photography Column -->
+          <!-- Interactive Emblem Column -->
           <div class="hero-media-col hero-anim-item">
-            <div class="hero-image-card">
-              <div class="hero-image-wrap">
-                <img 
-                  src="/src/assets/images/hero_discussion.jpg" 
-                  alt="Aadharshila students engaged in parliamentary discourse and rhetoric circle" 
-                  class="hero-image"
-                  loading="eager"
-                  width="720"
-                  height="960"
-                />
-              </div>
-              <div class="hero-image-caption">
-                <span>[ FIG. 01 — DISCOURSE &amp; RHETORIC ]</span>
-                <span class="accent-dot orange"></span>
+            <div class="hero-emblem-showcase" id="hero-emblem-card">
+              <div class="hero-emblem-stage" id="hero-emblem-stage" data-layout="wide">
+
+                <!-- Layer 1 · Fixed scope / horological dial rings + medallion plate (never rotates) -->
+                <svg class="emblem-layer emblem-backdrop" id="emblem-backdrop" viewBox="-36 -26 860 660" aria-hidden="true" focusable="false">
+                  <defs>
+                    <radialGradient id="eb-glow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".92" />
+                      <stop offset=".55" stop-color="#FBF6EA" stop-opacity=".55" />
+                      <stop offset="1" stop-color="#FBF6EA" stop-opacity="0" />
+                    </radialGradient>
+                    <radialGradient id="eb-plate" cx=".36" cy=".28" r=".95">
+                      <stop offset="0" stop-color="#FFFFFF" />
+                      <stop offset=".58" stop-color="#F7F2E7" />
+                      <stop offset="1" stop-color="#E8DEC9" />
+                    </radialGradient>
+                    <linearGradient id="eb-plate-edge" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".92" />
+                      <stop offset=".5" stop-color="#C9B48C" stop-opacity=".35" />
+                      <stop offset="1" stop-color="#10233F" stop-opacity=".26" />
+                    </linearGradient>
+                    <radialGradient id="eb-plate-vignette" cx=".5" cy=".5" r=".5">
+                      <stop offset=".72" stop-color="#10233F" stop-opacity="0" />
+                      <stop offset="1" stop-color="#10233F" stop-opacity=".09" />
+                    </radialGradient>
+                    <filter id="eb-blur" x="-30%" y="-300%" width="160%" height="700%">
+                      <feGaussianBlur stdDeviation="11" />
+                    </filter>
+                    <filter id="eb-plate-shadow" x="-20%" y="-20%" width="140%" height="150%">
+                      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#10233F" flood-opacity=".18" />
+                    </filter>
+                  </defs>
+
+                  <circle cx="300" cy="300" r="355" fill="url(#eb-glow)" />
+                  <ellipse cx="300" cy="604" rx="205" ry="14" fill="#10233F" fill-opacity=".28" filter="url(#eb-blur)" />
+
+                  <!-- Fixed precision outer scope / dial rings -->
+                  <g class="emblem-fixed-scope">
+                    <circle cx="300" cy="300" r="268" fill="none" stroke="rgba(16,35,63,0.12)" stroke-width="0.9" stroke-dasharray="2 5" />
+                    <circle cx="300" cy="300" r="283" fill="none" stroke="rgba(158,130,86,0.38)" stroke-width="1.1" />
+                    <circle cx="300" cy="300" r="298" fill="none" stroke="rgba(16,35,63,0.18)" stroke-width="1" />
+                    <line x1="300.0" y1="24.0" x2="300.0" y2="-7.0" stroke="#10233F" stroke-opacity="0.42" stroke-width="1.4" stroke-linecap="round" />
+                    <line x1="325.1" y1="13.1" x2="325.7" y2="6.1" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="350.0" y1="16.4" x2="351.2" y2="9.5" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="374.5" y1="21.8" x2="376.4" y2="15.1" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="398.5" y1="29.4" x2="400.9" y2="22.8" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="421.7" y1="39.0" x2="424.7" y2="32.6" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="442.5" y1="53.2" x2="449.5" y2="41.1" stroke="#9E8256" stroke-opacity="0.5" stroke-width="1.1" stroke-linecap="round" />
+                    <line x1="465.2" y1="64.1" x2="469.2" y2="58.4" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="485.1" y1="79.4" x2="489.6" y2="74.0" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="503.6" y1="96.4" x2="508.6" y2="91.4" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="520.6" y1="114.9" x2="526.0" y2="110.4" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="535.9" y1="134.8" x2="541.6" y2="130.8" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="546.8" y1="157.5" x2="558.9" y2="150.5" stroke="#9E8256" stroke-opacity="0.5" stroke-width="1.1" stroke-linecap="round" />
+                    <line x1="561.0" y1="178.3" x2="567.4" y2="175.3" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="570.6" y1="201.5" x2="577.2" y2="199.1" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="578.2" y1="225.5" x2="584.9" y2="223.6" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="583.6" y1="250.0" x2="590.5" y2="248.8" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="586.9" y1="274.9" x2="593.9" y2="274.3" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="576.0" y1="300.0" x2="607.0" y2="300.0" stroke="#10233F" stroke-opacity="0.42" stroke-width="1.4" stroke-linecap="round" />
+                    <line x1="586.9" y1="325.1" x2="593.9" y2="325.7" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="583.6" y1="350.0" x2="590.5" y2="351.2" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="578.2" y1="374.5" x2="584.9" y2="376.4" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="570.6" y1="398.5" x2="577.2" y2="400.9" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="561.0" y1="421.7" x2="567.4" y2="424.7" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="546.8" y1="442.5" x2="558.9" y2="449.5" stroke="#9E8256" stroke-opacity="0.5" stroke-width="1.1" stroke-linecap="round" />
+                    <line x1="535.9" y1="465.2" x2="541.6" y2="469.2" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="520.6" y1="485.1" x2="526.0" y2="489.6" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="503.6" y1="503.6" x2="508.6" y2="508.6" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="485.1" y1="520.6" x2="489.6" y2="526.0" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="465.2" y1="535.9" x2="469.2" y2="541.6" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="442.5" y1="546.8" x2="449.5" y2="558.9" stroke="#9E8256" stroke-opacity="0.5" stroke-width="1.1" stroke-linecap="round" />
+                    <line x1="421.7" y1="561.0" x2="424.7" y2="567.4" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="398.5" y1="570.6" x2="400.9" y2="577.2" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="374.5" y1="578.2" x2="376.4" y2="584.9" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="350.0" y1="583.6" x2="351.2" y2="590.5" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="325.1" y1="586.9" x2="325.7" y2="593.9" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="300.0" y1="576.0" x2="300.0" y2="607.0" stroke="#10233F" stroke-opacity="0.42" stroke-width="1.4" stroke-linecap="round" />
+                    <line x1="274.9" y1="586.9" x2="274.3" y2="593.9" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="250.0" y1="583.6" x2="248.8" y2="590.5" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="225.5" y1="578.2" x2="223.6" y2="584.9" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="201.5" y1="570.6" x2="199.1" y2="577.2" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="178.3" y1="561.0" x2="175.3" y2="567.4" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="157.5" y1="546.8" x2="150.5" y2="558.9" stroke="#9E8256" stroke-opacity="0.5" stroke-width="1.1" stroke-linecap="round" />
+                    <line x1="134.8" y1="535.9" x2="130.8" y2="541.6" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="114.9" y1="520.6" x2="110.4" y2="526.0" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="96.4" y1="503.6" x2="91.4" y2="508.6" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="79.4" y1="485.1" x2="74.0" y2="489.6" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="64.1" y1="465.2" x2="58.4" y2="469.2" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="53.2" y1="442.5" x2="41.1" y2="449.5" stroke="#9E8256" stroke-opacity="0.5" stroke-width="1.1" stroke-linecap="round" />
+                    <line x1="39.0" y1="421.7" x2="32.6" y2="424.7" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="29.4" y1="398.5" x2="22.8" y2="400.9" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="21.8" y1="374.5" x2="15.1" y2="376.4" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="16.4" y1="350.0" x2="9.5" y2="351.2" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="13.1" y1="325.1" x2="6.1" y2="325.7" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="24.0" y1="300.0" x2="-7.0" y2="300.0" stroke="#10233F" stroke-opacity="0.42" stroke-width="1.4" stroke-linecap="round" />
+                    <line x1="13.1" y1="274.9" x2="6.1" y2="274.3" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="16.4" y1="250.0" x2="9.5" y2="248.8" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="21.8" y1="225.5" x2="15.1" y2="223.6" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="29.4" y1="201.5" x2="22.8" y2="199.1" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="39.0" y1="178.3" x2="32.6" y2="175.3" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="53.2" y1="157.5" x2="41.1" y2="150.5" stroke="#9E8256" stroke-opacity="0.5" stroke-width="1.1" stroke-linecap="round" />
+                    <line x1="64.1" y1="134.8" x2="58.4" y2="130.8" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="79.4" y1="114.9" x2="74.0" y2="110.4" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="96.4" y1="96.4" x2="91.4" y2="91.4" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="114.9" y1="79.4" x2="110.4" y2="74.0" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="134.8" y1="64.1" x2="130.8" y2="58.4" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="157.5" y1="53.2" x2="150.5" y2="41.1" stroke="#9E8256" stroke-opacity="0.5" stroke-width="1.1" stroke-linecap="round" />
+                    <line x1="178.3" y1="39.0" x2="175.3" y2="32.6" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="201.5" y1="29.4" x2="199.1" y2="22.8" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="225.5" y1="21.8" x2="223.6" y2="15.1" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="250.0" y1="16.4" x2="248.8" y2="9.5" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <line x1="274.9" y1="13.1" x2="274.3" y2="6.1" stroke="#10233F" stroke-opacity="0.16" stroke-width="0.7" stroke-linecap="round" />
+                    <path d="M478.7,54.1 A304,304 0 0,1 545.9,121.3" fill="none" stroke="#9E8256" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round" />
+                    <path d="M545.9,478.7 A304,304 0 0,1 478.7,545.9" fill="none" stroke="#9E8256" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round" />
+                    <path d="M121.3,545.9 A304,304 0 0,1 54.1,478.7" fill="none" stroke="#9E8256" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round" />
+                    <path d="M54.1,121.3 A304,304 0 0,1 121.3,54.1" fill="none" stroke="#9E8256" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round" />
+                    <text x="300.0" y="-17.0" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="600" letter-spacing="0.1em" fill="rgba(16,35,63,0.38)" font-family="Plus Jakarta Sans, sans-serif">00°</text>
+                    <text x="617.0" y="300.0" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="600" letter-spacing="0.1em" fill="rgba(16,35,63,0.38)" font-family="Plus Jakarta Sans, sans-serif">90°</text>
+                    <text x="300.0" y="617.0" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="600" letter-spacing="0.1em" fill="rgba(16,35,63,0.38)" font-family="Plus Jakarta Sans, sans-serif">180°</text>
+                    <text x="-17.0" y="300.0" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="600" letter-spacing="0.1em" fill="rgba(16,35,63,0.38)" font-family="Plus Jakarta Sans, sans-serif">270°</text>
+                  </g>
+
+                  <!-- Sculpted warm parchment medallion plate -->
+                  <g filter="url(#eb-plate-shadow)">
+                    <circle cx="300" cy="300" r="238" fill="url(#eb-plate)" />
+                  </g>
+                  <circle cx="300" cy="300" r="238" fill="url(#eb-plate-vignette)" />
+                  <circle cx="300" cy="300" r="238" fill="none" stroke="url(#eb-plate-edge)" stroke-width="3" />
+                  <circle cx="300" cy="300" r="222" fill="none" stroke="#9E8256" stroke-opacity=".24" stroke-width=".9" stroke-dasharray="2 5" />
+
+                  <!-- Fixed inner reticle rings & broken cardinal crosshair lines -->
+                  <g class="emblem-fixed-reticle">
+                    <circle cx="300" cy="300" r="160" fill="none" stroke="rgba(16,35,63,0.06)" stroke-width="0.8" />
+                    <circle cx="300" cy="300" r="82" fill="none" stroke="rgba(16,35,63,0.06)" stroke-width="0.8" stroke-dasharray="3 4" />
+                    <line x1="300.0" y1="272.0" x2="300.0" y2="228.0" stroke="#10233F" stroke-opacity="0.055" stroke-width="0.75" />
+                    <line x1="300.0" y1="128.0" x2="300.0" y2="70.0" stroke="#10233F" stroke-opacity="0.065" stroke-width="0.75" />
+                    <line x1="328.0" y1="300.0" x2="372.0" y2="300.0" stroke="#10233F" stroke-opacity="0.055" stroke-width="0.75" />
+                    <line x1="472.0" y1="300.0" x2="530.0" y2="300.0" stroke="#10233F" stroke-opacity="0.065" stroke-width="0.75" />
+                    <line x1="300.0" y1="328.0" x2="300.0" y2="372.0" stroke="#10233F" stroke-opacity="0.055" stroke-width="0.75" />
+                    <line x1="300.0" y1="472.0" x2="300.0" y2="530.0" stroke="#10233F" stroke-opacity="0.065" stroke-width="0.75" />
+                    <line x1="272.0" y1="300.0" x2="228.0" y2="300.0" stroke="#10233F" stroke-opacity="0.055" stroke-width="0.75" />
+                    <line x1="128.0" y1="300.0" x2="70.0" y2="300.0" stroke="#10233F" stroke-opacity="0.065" stroke-width="0.75" />
+                  </g>
+                </svg>
+
+                <!-- Layer 2 · The rotating logo assembly + locked outer colored dots -->
+                <div class="emblem-geo emblem-rotor-wrap" id="emblem-rotor-wrap">
+                  <svg
+                    id="hero-emblem-svg"
+                    class="hero-emblem-svg"
+                    viewBox="0 0 600 600"
+                    role="group"
+                    aria-label="Aadharshila emblem: five muted enamel leaves locked to five orbital dots representing the five pillars. Activate a leaf or its matching outer dot to read its message."
+                  >
+                    <defs>
+                      <radialGradient id="spec" cx=".5" cy=".5" r=".5">
+                        <stop offset="0" stop-color="#FFFFFF" stop-opacity=".45" />
+                        <stop offset="1" stop-color="#FFFFFF" stop-opacity="0" />
+                      </radialGradient>
+                      <linearGradient id="lg-ring" gradientUnits="userSpaceOnUse" x1="70" y1="60" x2="540" y2="560">
+                        <stop offset="0" stop-color="#7096B3" />
+                        <stop offset=".46" stop-color="#3E6786" />
+                        <stop offset="1" stop-color="#23425B" />
+                      </linearGradient>
+                      <linearGradient id="ls-ring" gradientUnits="userSpaceOnUse" x1="60" y1="50" x2="330" y2="330">
+                        <stop offset="0" stop-color="#FFFFFF" stop-opacity=".28" />
+                        <stop offset="1" stop-color="#FFFFFF" stop-opacity="0" />
+                      </linearGradient>
+                      <filter id="fin-glow" x="-35%" y="-35%" width="170%" height="170%">
+                        <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#10233F" flood-opacity=".32" />
+                      </filter>
+                      <path id="ring-body" d="M102.4,437.7 C105.0,441.7 105.0,445.1 111.7,452.0 C118.4,458.9 130.0,468.7 139.7,476.0 C149.4,483.4 158.4,488.8 165.4,492.7 C172.3,496.6 174.7,496.3 178.4,497.7 C177.8,496.5 184.3,498.8 176.4,493.4 C168.4,487.9 147.3,477.4 134.0,467.4 C120.7,457.4 111.2,446.0 102.4,437.7 Z M54.4,216.0 C50.9,223.8 44.5,235.5 42.0,243.7 C39.6,251.9 41.1,256.4 40.7,261.4 C44.5,248.7 50.5,228.7 54.4,216.0 Z M234.4,54.4 C223.3,58.5 201.8,66.1 185.0,75.4 C168.2,84.6 157.0,93.0 141.0,105.7 C125.1,118.4 104.8,138.7 96.4,145.7 C87.9,152.7 94.7,145.0 94.0,144.7 C93.9,145.5 93.8,146.9 93.7,147.7 C95.2,147.4 97.5,147.0 99.0,146.7 C94.8,151.3 88.9,157.1 84.0,163.0 C79.1,169.0 75.5,173.5 71.7,179.7 C67.9,185.9 65.2,192.4 62.7,197.4 C66.1,192.0 71.3,183.3 75.0,178.4 C78.7,173.4 81.0,172.4 83.4,170.0 C79.4,177.1 74.4,184.8 69.4,195.4 C64.3,205.9 58.5,220.3 55.4,228.7 C52.2,237.1 52.7,235.3 51.7,242.0 C50.7,248.8 50.9,261.6 49.7,266.4 C48.5,271.2 46.2,267.1 45.0,268.7 C43.8,270.3 42.8,271.2 43.0,275.0 C43.3,278.9 46.0,285.2 46.4,290.0 C46.7,294.9 45.4,298.7 45.0,302.0 C43.4,299.0 40.9,294.1 39.4,291.0 C38.6,299.6 36.1,309.9 36.7,321.7 C37.3,333.5 36.8,338.5 42.7,356.4 C48.6,374.2 60.5,402.4 69.7,420.7 C78.9,439.0 84.3,445.6 94.0,458.0 C103.7,470.5 111.8,479.0 123.7,489.7 C135.6,500.4 148.6,510.1 160.0,517.7 C171.5,525.3 177.3,527.7 187.4,532.0 C197.4,536.4 204.2,539.0 216.0,542.0 C227.8,545.0 240.7,547.3 253.0,548.7 C265.4,550.1 272.6,550.5 284.7,550.0 C296.8,549.6 309.2,547.8 320.4,546.0 C331.5,544.2 335.5,543.2 346.7,540.0 C357.9,536.9 370.5,533.1 382.7,528.7 C394.9,524.3 405.7,519.1 414.7,515.4 C410.7,518.3 407.3,521.7 400.4,525.7 C393.4,529.7 390.6,532.9 376.0,537.4 C361.4,541.8 337.5,547.7 319.4,550.4 C301.2,553.0 294.4,552.5 275.4,552.0 C256.3,551.6 231.0,548.9 213.7,547.7 C218.8,549.8 224.3,552.8 232.0,555.0 C239.8,557.3 249.8,558.9 256.7,560.4 C250.8,560.9 241.6,561.8 235.7,562.4 C239.0,563.1 233.9,565.5 247.4,565.0 C260.9,564.6 295.3,561.5 310.7,559.7 C326.1,557.9 328.5,555.8 333.0,555.0 C337.5,554.3 334.9,555.5 335.7,555.7 C334.5,556.4 332.6,557.4 331.4,558.0 C340.3,556.9 354.3,556.1 363.4,554.0 C372.4,551.9 376.6,548.5 381.7,546.4 C369.2,548.8 349.5,552.6 337.0,555.0 C351.8,549.7 372.8,543.1 389.7,536.0 C406.6,529.0 419.5,521.4 431.0,515.7 C423.5,521.1 411.6,529.6 404.0,535.0 C407.6,533.4 408.2,534.2 416.7,529.0 C425.2,523.9 437.4,517.2 451.0,506.4 C464.6,495.5 480.9,480.6 492.4,468.7 C503.8,456.8 506.7,452.5 514.7,440.4 C522.7,428.2 529.7,416.0 537.0,401.0 C544.3,386.0 551.8,366.4 555.4,357.0 C559.0,347.7 557.0,352.4 557.0,349.0 C557.0,345.7 555.8,341.4 555.4,338.4 C553.1,339.2 552.3,342.1 547.4,341.4 C542.4,340.6 532.6,335.8 527.7,334.4 C522.8,333.0 522.3,333.4 520.4,333.7 C518.4,334.0 520.7,326.7 516.7,336.0 C512.7,345.3 504.7,370.8 498.4,385.4 C492.0,399.9 490.2,404.4 481.4,417.0 C472.5,429.6 461.1,443.3 449.4,455.4 C437.7,467.4 426.9,476.0 416.4,484.0 C405.8,492.1 401.1,494.8 390.7,500.0 C380.3,505.3 370.8,509.5 358.7,513.4 C346.6,517.2 336.3,519.5 323.4,521.4 C310.4,523.3 300.2,524.0 286.7,524.0 C273.2,524.0 262.8,523.3 248.4,521.4 C233.9,519.5 220.6,517.4 206.4,513.4 C192.1,509.4 180.8,504.7 169.0,499.0 C157.3,493.4 150.9,489.5 141.0,482.0 C131.1,474.5 123.0,467.0 114.0,457.4 C105.1,447.7 98.8,439.8 91.4,428.4 C83.9,416.9 78.5,407.1 72.7,393.7 C66.9,380.3 62.8,371.5 59.0,353.7 C55.2,335.9 52.7,308.9 51.7,295.0 C50.7,281.2 52.1,286.1 53.7,276.7 C55.3,267.3 57.8,254.3 60.7,243.0 C63.6,231.8 65.1,225.6 70.0,214.0 C74.9,202.5 80.5,191.1 88.0,179.0 C95.5,167.0 102.1,158.2 111.7,147.0 C121.3,135.9 128.5,128.0 141.4,117.0 C154.3,106.1 164.8,97.4 183.4,86.4 C202.0,75.4 227.5,64.5 244.7,56.0 C244.4,55.7 244.0,55.1 243.7,54.7 C244.5,54.1 245.9,53.3 246.7,52.7 C243.2,53.2 245.5,50.3 234.4,54.4 Z M444.4,489.7 C444.4,490.9 445.1,492.7 444.4,494.0 C443.6,495.4 441.5,496.2 440.4,497.0 C441.5,495.0 443.2,491.8 444.4,489.7 Z M469.4,488.0 C466.2,490.9 463.5,494.7 458.0,498.4 C452.5,502.0 444.1,505.6 438.7,508.4 C444.8,503.8 454.8,495.7 460.4,492.0 C465.9,488.4 466.8,489.2 469.4,488.0 Z M114.0,474.0 C115.5,474.3 117.1,473.8 119.4,475.0 C121.6,476.3 124.6,479.4 126.7,481.0 C123.1,479.1 117.6,476.0 114.0,474.0 Z M90.4,446.0 C91.7,446.3 93.8,446.2 95.0,447.0 C96.3,447.9 96.7,449.7 97.4,450.7 C95.4,449.4 92.3,447.3 90.4,446.0 Z M512.7,410.4 C512.0,413.3 512.9,415.3 510.4,420.7 C507.8,426.1 503.4,433.7 498.7,440.4 C494.0,447.0 490.6,451.1 484.0,457.7 C477.5,464.3 468.4,471.6 462.4,477.0 C473.5,463.2 493.0,439.7 502.0,427.7 C511.1,415.7 509.7,415.2 512.7,410.4 Z M52.7,377.4 C59.2,388.6 69.5,406.2 76.0,417.4 C70.8,410.1 61.6,398.6 57.4,391.4 C53.2,384.2 54.0,381.3 52.7,377.4 Z M47.0,343.7 C48.1,344.6 50.1,345.5 51.0,347.0 C51.9,348.5 51.7,350.6 52.0,352.0 C51.0,351.3 49.3,350.9 48.4,349.4 C47.5,347.9 47.4,345.3 47.0,343.7 Z M43.7,314.4 C44.5,316.5 45.9,319.9 46.7,322.0 C45.9,321.3 44.6,320.8 44.0,319.4 C43.5,318.0 43.8,315.8 43.7,314.4 Z M69.7,205.0 C70.1,206.5 71.3,208.8 71.0,210.4 C70.8,211.9 69.1,212.8 68.4,213.7 C68.1,212.5 67.1,210.9 67.4,209.4 C67.6,207.8 69.0,206.2 69.7,205.0 Z M93.0,155.7 C93.0,156.6 93.6,158.0 93.0,159.0 C92.5,160.1 90.9,160.7 90.0,161.4 C89.7,160.9 89.3,160.2 89.0,159.7 C90.1,158.6 91.9,156.8 93.0,155.7 Z M276.4,48.4 C270.1,49.3 260.3,50.8 254.0,51.7 C258.6,51.7 266.3,52.3 270.4,51.7 C274.4,51.1 274.7,49.3 276.4,48.4 Z" />
+                      <path id="leaf-body-0" d="M125.4,260.7 C126.9,261.7 116.7,261.2 130.7,264.4 C144.7,267.5 183.9,276.6 203.0,278.4 C222.2,280.2 220.3,275.3 237.0,274.4 C253.7,273.4 279.3,273.4 295.7,273.0 C294.9,272.0 304.3,273.8 292.7,269.4 C281.1,264.9 247.5,266.1 231.4,248.4 C215.2,230.7 211.0,192.7 203.0,171.0 C202.5,172.3 200.5,170.5 201.0,175.7 C201.6,180.9 204.9,191.2 206.0,200.0 C207.1,208.9 208.3,216.8 207.0,225.0 C205.8,233.3 203.3,240.3 199.0,245.7 C194.7,251.1 196.3,252.3 183.0,255.0 C169.8,257.7 141.5,259.1 125.4,260.7 Z" />
+                      <path id="leaf-body-1" d="M272.0,101.7 C274.2,123.2 275.6,158.6 279.7,178.4 C283.8,198.2 289.1,196.4 294.7,211.7 C300.3,227.0 306.2,248.9 310.7,263.4 C311.9,245.6 302.4,220.9 315.0,200.0 C327.6,179.2 362.3,162.1 380.7,147.4 C367.4,152.9 346.0,163.4 333.4,167.0 C320.7,170.6 316.1,168.3 310.4,167.4 C304.7,166.5 304.7,164.9 301.7,162.0 C298.7,159.2 299.0,162.2 293.7,151.4 C288.4,140.5 278.1,115.6 272.0,101.7 Z" />
+                      <path id="leaf-body-2" d="M467.0,190.4 C448.2,199.0 415.8,211.8 399.7,221.0 C383.6,230.3 390.8,231.3 377.7,241.7 C364.6,252.1 341.0,268.6 326.7,279.0 C328.4,279.4 321.2,283.2 332.7,280.4 C344.2,277.5 368.0,258.0 390.4,263.0 C412.7,268.1 438.1,295.7 456.7,308.4 C456.4,306.7 460.9,308.4 455.7,302.4 C450.5,296.4 434.6,283.1 428.0,275.0 C421.5,266.9 420.9,263.0 419.4,257.4 C417.8,251.7 418.5,248.3 419.4,243.7 C420.2,239.1 421.7,236.0 424.0,232.0 C426.4,228.1 424.7,228.4 432.4,221.7 C440.0,215.0 460.1,200.3 466.4,194.7 C472.6,189.1 466.8,191.6 467.0,190.4 Z" />
+                      <path id="leaf-body-3" d="M314.7,297.7 C325.1,313.2 349.2,330.4 352.0,353.0 C354.8,375.7 334.4,408.8 330.4,423.4 C326.3,437.9 329.9,431.0 329.7,434.0 C336.9,421.8 349.2,399.7 355.4,390.4 C361.5,381.0 360.1,384.7 364.0,382.0 C368.0,379.3 373.1,376.6 377.4,375.4 C381.6,374.1 384.0,374.4 387.7,375.0 C391.4,375.6 388.5,373.1 398.0,378.7 C407.6,384.3 432.2,401.2 440.7,406.0 C449.2,410.9 444.1,405.8 445.4,405.7 C430.9,389.6 408.8,361.7 393.7,348.0 C378.6,334.4 375.6,338.8 361.4,329.7 C347.1,320.6 327.8,306.7 314.7,297.7 Z" />
+                      <path id="leaf-body-4" d="M295.7,292.7 C284.3,307.3 277.3,334.7 255.0,344.7 C232.7,354.7 195.0,347.1 171.7,348.0 C172.4,348.9 165.7,349.0 174.4,351.0 C183.1,353.1 209.5,356.6 220.0,359.4 C230.5,362.1 228.8,363.3 232.7,366.4 C236.6,369.4 239.7,370.5 241.7,376.4 C243.7,382.2 245.9,386.1 244.0,398.7 C242.2,411.3 234.9,433.0 231.4,446.4 C242.5,429.4 262.5,403.3 271.0,385.7 C279.5,368.1 274.3,365.4 278.7,348.7 C283.1,332.0 290.9,308.4 295.7,292.7 Z" />
+                      <linearGradient id="lg-0" gradientUnits="userSpaceOnUse" x1="159.1" y1="176.9" x2="283.1" y2="320.9">
+                        <stop offset="0" stop-color="#ADC49D" />
+                        <stop offset=".48" stop-color="#7A9A68" />
+                        <stop offset="1" stop-color="#4F6842" />
+                      </linearGradient>
+                      <linearGradient id="ls-0" gradientUnits="userSpaceOnUse" x1="165.1" y1="172.9" x2="235.1" y2="260.9">
+                        <stop offset="0" stop-color="#FFFFFF" stop-opacity=".26" />
+                        <stop offset="1" stop-color="#FFFFFF" stop-opacity="0" />
+                      </linearGradient>
+                      <linearGradient id="lr-0" gradientUnits="userSpaceOnUse" x1="159.1" y1="176.9" x2="283.1" y2="320.9">
+                        <stop offset="0" stop-color="#FFFFFF" stop-opacity=".42" />
+                        <stop offset=".5" stop-color="#FFFFFF" stop-opacity=".04" />
+                        <stop offset="1" stop-color="#000000" stop-opacity=".20" />
+                      </linearGradient>
+                      <radialGradient id="hg-0" cx=".34" cy=".28" r=".82">
+                        <stop offset="0" stop-color="#C2D3B6" />
+                        <stop offset=".38" stop-color="#ADC49D" />
+                        <stop offset=".74" stop-color="#7A9A68" />
+                        <stop offset="1" stop-color="#4F6842" />
+                      </radialGradient>
+                      <radialGradient id="dg-0" cx=".34" cy=".28" r=".82">
+                        <stop offset="0" stop-color="#C4D5B8" />
+                        <stop offset=".5" stop-color="#7A9A68" />
+                        <stop offset="1" stop-color="#4F6842" />
+                      </radialGradient>
+                      <radialGradient id="aura-0" cx="50%" cy="50%" r="50%">
+                        <stop offset="0" stop-color="#7A9A68" stop-opacity=".24" />
+                        <stop offset="0.55" stop-color="#7A9A68" stop-opacity=".09" />
+                        <stop offset="1" stop-color="#7A9A68" stop-opacity="0" />
+                      </radialGradient>
+                      <linearGradient id="lg-1" gradientUnits="userSpaceOnUse" x1="250.8" y1="116.1" x2="374.8" y2="260.1">
+                        <stop offset="0" stop-color="#DF9E93" />
+                        <stop offset=".48" stop-color="#C26B5E" />
+                        <stop offset="1" stop-color="#8C443A" />
+                      </linearGradient>
+                      <linearGradient id="ls-1" gradientUnits="userSpaceOnUse" x1="256.8" y1="112.1" x2="326.8" y2="200.1">
+                        <stop offset="0" stop-color="#FFFFFF" stop-opacity=".26" />
+                        <stop offset="1" stop-color="#FFFFFF" stop-opacity="0" />
+                      </linearGradient>
+                      <linearGradient id="lr-1" gradientUnits="userSpaceOnUse" x1="250.8" y1="116.1" x2="374.8" y2="260.1">
+                        <stop offset="0" stop-color="#FFFFFF" stop-opacity=".42" />
+                        <stop offset=".5" stop-color="#FFFFFF" stop-opacity=".04" />
+                        <stop offset="1" stop-color="#000000" stop-opacity=".20" />
+                      </linearGradient>
+                      <radialGradient id="hg-1" cx=".34" cy=".28" r=".82">
+                        <stop offset="0" stop-color="#E7B6AE" />
+                        <stop offset=".38" stop-color="#DF9E93" />
+                        <stop offset=".74" stop-color="#C26B5E" />
+                        <stop offset="1" stop-color="#8C443A" />
+                      </radialGradient>
+                      <radialGradient id="dg-1" cx=".34" cy=".28" r=".82">
+                        <stop offset="0" stop-color="#E8B9B1" />
+                        <stop offset=".5" stop-color="#C26B5E" />
+                        <stop offset="1" stop-color="#8C443A" />
+                      </radialGradient>
+                      <radialGradient id="aura-1" cx="50%" cy="50%" r="50%">
+                        <stop offset="0" stop-color="#C26B5E" stop-opacity=".24" />
+                        <stop offset="0.55" stop-color="#C26B5E" stop-opacity=".09" />
+                        <stop offset="1" stop-color="#C26B5E" stop-opacity="0" />
+                      </radialGradient>
+                      <linearGradient id="lg-2" gradientUnits="userSpaceOnUse" x1="337.2" y1="184.4" x2="461.2" y2="328.4">
+                        <stop offset="0" stop-color="#D69AB2" />
+                        <stop offset=".48" stop-color="#B56888" />
+                        <stop offset="1" stop-color="#7E405B" />
+                      </linearGradient>
+                      <linearGradient id="ls-2" gradientUnits="userSpaceOnUse" x1="343.2" y1="180.4" x2="413.2" y2="268.4">
+                        <stop offset="0" stop-color="#FFFFFF" stop-opacity=".26" />
+                        <stop offset="1" stop-color="#FFFFFF" stop-opacity="0" />
+                      </linearGradient>
+                      <linearGradient id="lr-2" gradientUnits="userSpaceOnUse" x1="337.2" y1="184.4" x2="461.2" y2="328.4">
+                        <stop offset="0" stop-color="#FFFFFF" stop-opacity=".42" />
+                        <stop offset=".5" stop-color="#FFFFFF" stop-opacity=".04" />
+                        <stop offset="1" stop-color="#000000" stop-opacity=".20" />
+                      </linearGradient>
+                      <radialGradient id="hg-2" cx=".34" cy=".28" r=".82">
+                        <stop offset="0" stop-color="#E0B3C5" />
+                        <stop offset=".38" stop-color="#D69AB2" />
+                        <stop offset=".74" stop-color="#B56888" />
+                        <stop offset="1" stop-color="#7E405B" />
+                      </radialGradient>
+                      <radialGradient id="dg-2" cx=".34" cy=".28" r=".82">
+                        <stop offset="0" stop-color="#E1B6C8" />
+                        <stop offset=".5" stop-color="#B56888" />
+                        <stop offset="1" stop-color="#7E405B" />
+                      </radialGradient>
+                      <radialGradient id="aura-2" cx="50%" cy="50%" r="50%">
+                        <stop offset="0" stop-color="#B56888" stop-opacity=".24" />
+                        <stop offset="0.55" stop-color="#B56888" stop-opacity=".09" />
+                        <stop offset="1" stop-color="#B56888" stop-opacity="0" />
+                      </radialGradient>
+                      <linearGradient id="lg-3" gradientUnits="userSpaceOnUse" x1="298.9" y1="288.2" x2="422.9" y2="432.2">
+                        <stop offset="0" stop-color="#B196BA" />
+                        <stop offset=".48" stop-color="#83648E" />
+                        <stop offset="1" stop-color="#573E61" />
+                      </linearGradient>
+                      <linearGradient id="ls-3" gradientUnits="userSpaceOnUse" x1="304.9" y1="284.2" x2="374.9" y2="372.2">
+                        <stop offset="0" stop-color="#FFFFFF" stop-opacity=".26" />
+                        <stop offset="1" stop-color="#FFFFFF" stop-opacity="0" />
+                      </linearGradient>
+                      <linearGradient id="lr-3" gradientUnits="userSpaceOnUse" x1="298.9" y1="288.2" x2="422.9" y2="432.2">
+                        <stop offset="0" stop-color="#FFFFFF" stop-opacity=".42" />
+                        <stop offset=".5" stop-color="#FFFFFF" stop-opacity=".04" />
+                        <stop offset="1" stop-color="#000000" stop-opacity=".20" />
+                      </linearGradient>
+                      <radialGradient id="hg-3" cx=".34" cy=".28" r=".82">
+                        <stop offset="0" stop-color="#C4B0CB" />
+                        <stop offset=".38" stop-color="#B196BA" />
+                        <stop offset=".74" stop-color="#83648E" />
+                        <stop offset="1" stop-color="#573E61" />
+                      </radialGradient>
+                      <radialGradient id="dg-3" cx=".34" cy=".28" r=".82">
+                        <stop offset="0" stop-color="#C7B3CD" />
+                        <stop offset=".5" stop-color="#83648E" />
+                        <stop offset="1" stop-color="#573E61" />
+                      </radialGradient>
+                      <radialGradient id="aura-3" cx="50%" cy="50%" r="50%">
+                        <stop offset="0" stop-color="#83648E" stop-opacity=".24" />
+                        <stop offset="0.55" stop-color="#83648E" stop-opacity=".09" />
+                        <stop offset="1" stop-color="#83648E" stop-opacity="0" />
+                      </radialGradient>
+                      <linearGradient id="lg-4" gradientUnits="userSpaceOnUse" x1="188.6" y1="283.6" x2="312.6" y2="427.6">
+                        <stop offset="0" stop-color="#84AAC4" />
+                        <stop offset=".48" stop-color="#4F7B9A" />
+                        <stop offset="1" stop-color="#31546E" />
+                      </linearGradient>
+                      <linearGradient id="ls-4" gradientUnits="userSpaceOnUse" x1="194.6" y1="279.6" x2="264.6" y2="367.6">
+                        <stop offset="0" stop-color="#FFFFFF" stop-opacity=".26" />
+                        <stop offset="1" stop-color="#FFFFFF" stop-opacity="0" />
+                      </linearGradient>
+                      <linearGradient id="lr-4" gradientUnits="userSpaceOnUse" x1="188.6" y1="283.6" x2="312.6" y2="427.6">
+                        <stop offset="0" stop-color="#FFFFFF" stop-opacity=".42" />
+                        <stop offset=".5" stop-color="#FFFFFF" stop-opacity=".04" />
+                        <stop offset="1" stop-color="#000000" stop-opacity=".20" />
+                      </linearGradient>
+                      <radialGradient id="hg-4" cx=".34" cy=".28" r=".82">
+                        <stop offset="0" stop-color="#A3BFD3" />
+                        <stop offset=".38" stop-color="#84AAC4" />
+                        <stop offset=".74" stop-color="#4F7B9A" />
+                        <stop offset="1" stop-color="#31546E" />
+                      </radialGradient>
+                      <radialGradient id="dg-4" cx=".34" cy=".28" r=".82">
+                        <stop offset="0" stop-color="#A6C2D5" />
+                        <stop offset=".5" stop-color="#4F7B9A" />
+                        <stop offset="1" stop-color="#31546E" />
+                      </radialGradient>
+                      <radialGradient id="aura-4" cx="50%" cy="50%" r="50%">
+                        <stop offset="0" stop-color="#4F7B9A" stop-opacity=".24" />
+                        <stop offset="0.55" stop-color="#4F7B9A" stop-opacity=".09" />
+                        <stop offset="1" stop-color="#4F7B9A" stop-opacity="0" />
+                      </radialGradient>
+                    </defs>
+
+                    <!-- Soft ambient color halos rotating behind each locked outer dot -->
+                    <g class="hero-emblem-dot-auras" aria-hidden="true">
+                      <circle class="dot-aura" cx="62.5" cy="146.2" r="34" fill="url(#aura-0)" />
+                      <circle class="dot-aura" cx="332.2" cy="18.8" r="34" fill="url(#aura-1)" />
+                      <circle class="dot-aura" cx="559.1" cy="186.1" r="34" fill="url(#aura-2)" />
+                      <circle class="dot-aura" cx="501.3" cy="499.0" r="34" fill="url(#aura-3)" />
+                      <circle class="dot-aura" cx="112.0" cy="511.6" r="34" fill="url(#aura-4)" />
+                    </g>
+
+                    <!-- Outer muted dry-brush ring -->
+                    <g class="hero-emblem-ring">
+                      <use href="#ring-body" fill="url(#lg-ring)" fill-rule="evenodd" />
+                      <use href="#ring-body" fill="url(#ls-ring)" fill-rule="evenodd" />
+                    </g>
+
+                    <g
+                      class="hero-emblem-fin"
+                      data-fin="0"
+                      data-color="#7A9A68"
+                      data-dot-x="62.5"
+                      data-dot-y="146.2"
+                      role="button"
+                      tabindex="0"
+                      aria-pressed="false"
+                      aria-label="Leaf 1: Self-Awareness and Growth Mindset. Activate to reveal its message."
+                      style="transform-origin: 221.1px 248.9px;"
+                    >
+                      <circle class="fin-hit-area" cx="221.1" cy="248.9" r="64" fill="transparent" />
+                      <use href="#leaf-body-0" fill="url(#lg-0)" />
+                      <use href="#leaf-body-0" fill="url(#ls-0)" />
+                      <use href="#leaf-body-0" fill="none" stroke="url(#lr-0)" stroke-width="1.4" stroke-linejoin="round" />
+                      <circle cx="254.4" cy="233.9" r="18.1" fill="url(#hg-0)" />
+                      <circle cx="254.4" cy="233.9" r="18.1" fill="none" stroke="url(#lr-0)" stroke-width="1.0" />
+                      <ellipse cx="248.2" cy="226.7" rx="6.5" ry="4.0" transform="rotate(-32 248.2 226.7)" fill="url(#spec)" />
+                    </g>
+
+                    <g
+                      class="hero-emblem-fin"
+                      data-fin="1"
+                      data-color="#C26B5E"
+                      data-dot-x="332.2"
+                      data-dot-y="18.8"
+                      role="button"
+                      tabindex="0"
+                      aria-pressed="false"
+                      aria-label="Leaf 2: Confidence and Articulate Speech. Activate to reveal its message."
+                      style="transform-origin: 312.8px 188.1px;"
+                    >
+                      <circle class="fin-hit-area" cx="312.8" cy="188.1" r="64" fill="transparent" />
+                      <use href="#leaf-body-1" fill="url(#lg-1)" />
+                      <use href="#leaf-body-1" fill="url(#ls-1)" />
+                      <use href="#leaf-body-1" fill="none" stroke="url(#lr-1)" stroke-width="1.4" stroke-linejoin="round" />
+                      <circle cx="337.2" cy="215.0" r="17.5" fill="url(#hg-1)" />
+                      <circle cx="337.2" cy="215.0" r="17.5" fill="none" stroke="url(#lr-1)" stroke-width="1.0" />
+                      <ellipse cx="331.2" cy="208.0" rx="6.3" ry="3.9" transform="rotate(-32 331.2 208.0)" fill="url(#spec)" />
+                    </g>
+
+                    <g
+                      class="hero-emblem-fin"
+                      data-fin="2"
+                      data-color="#B56888"
+                      data-dot-x="559.1"
+                      data-dot-y="186.1"
+                      role="button"
+                      tabindex="0"
+                      aria-pressed="false"
+                      aria-label="Leaf 3: Empathy and Emotional Intelligence. Activate to reveal its message."
+                      style="transform-origin: 399.2px 256.4px;"
+                    >
+                      <circle class="fin-hit-area" cx="399.2" cy="256.4" r="64" fill="transparent" />
+                      <use href="#leaf-body-2" fill="url(#lg-2)" />
+                      <use href="#leaf-body-2" fill="url(#ls-2)" />
+                      <use href="#leaf-body-2" fill="none" stroke="url(#lr-2)" stroke-width="1.4" stroke-linejoin="round" />
+                      <circle cx="381.3" cy="288.0" r="17.3" fill="url(#hg-2)" />
+                      <circle cx="381.3" cy="288.0" r="17.3" fill="none" stroke="url(#lr-2)" stroke-width="1.0" />
+                      <ellipse cx="375.4" cy="281.1" rx="6.2" ry="3.8" transform="rotate(-32 375.4 281.1)" fill="url(#spec)" />
+                    </g>
+
+                    <g
+                      class="hero-emblem-fin"
+                      data-fin="3"
+                      data-color="#83648E"
+                      data-dot-x="501.3"
+                      data-dot-y="499.0"
+                      role="button"
+                      tabindex="0"
+                      aria-pressed="false"
+                      aria-label="Leaf 4: Courage, Compassion and Leadership. Activate to reveal its message."
+                      style="transform-origin: 360.9px 360.2px;"
+                    >
+                      <circle class="fin-hit-area" cx="360.9" cy="360.2" r="64" fill="transparent" />
+                      <use href="#leaf-body-3" fill="url(#lg-3)" />
+                      <use href="#leaf-body-3" fill="url(#ls-3)" />
+                      <use href="#leaf-body-3" fill="none" stroke="url(#lr-3)" stroke-width="1.4" stroke-linejoin="round" />
+                      <circle cx="325.1" cy="352.7" r="17.9" fill="url(#hg-3)" />
+                      <circle cx="325.1" cy="352.7" r="17.9" fill="none" stroke="url(#lr-3)" stroke-width="1.0" />
+                      <ellipse cx="319.0" cy="345.5" rx="6.4" ry="3.9" transform="rotate(-32 319.0 345.5)" fill="url(#spec)" />
+                    </g>
+
+                    <g
+                      class="hero-emblem-fin"
+                      data-fin="4"
+                      data-color="#4F7B9A"
+                      data-dot-x="112.0"
+                      data-dot-y="511.6"
+                      role="button"
+                      tabindex="0"
+                      aria-pressed="false"
+                      aria-label="Leaf 5: Integrity and Ethical Values. Activate to reveal its message."
+                      style="transform-origin: 250.6px 355.6px;"
+                    >
+                      <circle class="fin-hit-area" cx="250.6" cy="355.6" r="64" fill="transparent" />
+                      <use href="#leaf-body-4" fill="url(#lg-4)" />
+                      <use href="#leaf-body-4" fill="url(#ls-4)" />
+                      <use href="#leaf-body-4" fill="none" stroke="url(#lr-4)" stroke-width="1.4" stroke-linejoin="round" />
+                      <circle cx="246.5" cy="319.0" r="17.8" fill="url(#hg-4)" />
+                      <circle cx="246.5" cy="319.0" r="17.8" fill="none" stroke="url(#lr-4)" stroke-width="1.0" />
+                      <ellipse cx="240.4" cy="311.9" rx="6.4" ry="3.9" transform="rotate(-32 240.4 311.9)" fill="url(#spec)" />
+                    </g>
+
+                    <!-- Five outer colored dots locked directly to their same-color leaves -->
+                    <g class="hero-emblem-dots">
+                      <g
+                      class="hero-emblem-dot"
+                      data-fin="0"
+                      data-color="#7A9A68"
+                      role="button"
+                      tabindex="0"
+                      aria-pressed="false"
+                      aria-label="Indicator dot 1: Self-Awareness and Growth Mindset. Activate to reveal its message."
+                      style="transform-origin: 62.5px 146.2px;"
+                    >
+                      <circle class="dot-hit-area" cx="62.5" cy="146.2" r="18" fill="transparent" />
+                      <circle class="dot-rim" cx="62.5" cy="146.2" r="8.5" fill="#FCF9F2" stroke="rgba(16,35,63,0.16)" stroke-width="0.9" />
+                      <circle class="dot-core" cx="62.5" cy="146.2" r="6.2" fill="url(#dg-0)" />
+                    </g>
+
+                    <g
+                      class="hero-emblem-dot"
+                      data-fin="1"
+                      data-color="#C26B5E"
+                      role="button"
+                      tabindex="0"
+                      aria-pressed="false"
+                      aria-label="Indicator dot 2: Confidence and Articulate Speech. Activate to reveal its message."
+                      style="transform-origin: 332.2px 18.8px;"
+                    >
+                      <circle class="dot-hit-area" cx="332.2" cy="18.8" r="18" fill="transparent" />
+                      <circle class="dot-rim" cx="332.2" cy="18.8" r="8.5" fill="#FCF9F2" stroke="rgba(16,35,63,0.16)" stroke-width="0.9" />
+                      <circle class="dot-core" cx="332.2" cy="18.8" r="6.2" fill="url(#dg-1)" />
+                    </g>
+
+                    <g
+                      class="hero-emblem-dot"
+                      data-fin="2"
+                      data-color="#B56888"
+                      role="button"
+                      tabindex="0"
+                      aria-pressed="false"
+                      aria-label="Indicator dot 3: Empathy and Emotional Intelligence. Activate to reveal its message."
+                      style="transform-origin: 559.1px 186.1px;"
+                    >
+                      <circle class="dot-hit-area" cx="559.1" cy="186.1" r="18" fill="transparent" />
+                      <circle class="dot-rim" cx="559.1" cy="186.1" r="8.5" fill="#FCF9F2" stroke="rgba(16,35,63,0.16)" stroke-width="0.9" />
+                      <circle class="dot-core" cx="559.1" cy="186.1" r="6.2" fill="url(#dg-2)" />
+                    </g>
+
+                    <g
+                      class="hero-emblem-dot"
+                      data-fin="3"
+                      data-color="#83648E"
+                      role="button"
+                      tabindex="0"
+                      aria-pressed="false"
+                      aria-label="Indicator dot 4: Courage, Compassion and Leadership. Activate to reveal its message."
+                      style="transform-origin: 501.3px 499.0px;"
+                    >
+                      <circle class="dot-hit-area" cx="501.3" cy="499.0" r="18" fill="transparent" />
+                      <circle class="dot-rim" cx="501.3" cy="499.0" r="8.5" fill="#FCF9F2" stroke="rgba(16,35,63,0.16)" stroke-width="0.9" />
+                      <circle class="dot-core" cx="501.3" cy="499.0" r="6.2" fill="url(#dg-3)" />
+                    </g>
+
+                    <g
+                      class="hero-emblem-dot"
+                      data-fin="4"
+                      data-color="#4F7B9A"
+                      role="button"
+                      tabindex="0"
+                      aria-pressed="false"
+                      aria-label="Indicator dot 5: Integrity and Ethical Values. Activate to reveal its message."
+                      style="transform-origin: 112.0px 511.6px;"
+                    >
+                      <circle class="dot-hit-area" cx="112.0" cy="511.6" r="18" fill="transparent" />
+                      <circle class="dot-rim" cx="112.0" cy="511.6" r="8.5" fill="#FCF9F2" stroke="rgba(16,35,63,0.16)" stroke-width="0.9" />
+                      <circle class="dot-core" cx="112.0" cy="511.6" r="6.2" fill="url(#dg-4)" />
+                    </g>
+                    </g>
+                  </svg>
+                </div>
+
+                <!-- Layer 3 · Leader line (from the matching outer dot around the scope track) + terminal dot -->
+                <svg class="emblem-layer emblem-callout-layer" id="emblem-callout-layer" viewBox="-36 -26 860 660" aria-hidden="true" focusable="false">
+                  <path id="hero-callout-halo" class="hero-callout-halo" d="M0 0" pathLength="1" fill="none" />
+                  <path id="hero-callout-line" class="hero-callout-line" d="M0 0" pathLength="1" fill="none" />
+                  <circle id="hero-callout-origin-halo" class="hero-callout-origin-halo" r="14" cx="0" cy="0" />
+                  <circle id="hero-callout-origin" class="hero-callout-origin" r="7" cx="0" cy="0" />
+                  <circle id="hero-callout-dot-halo" class="hero-callout-dot-halo" r="14" cx="0" cy="0" />
+                  <circle id="hero-callout-dot" class="hero-callout-dot" r="6.5" cx="0" cy="0" />
+                </svg>
+
+                <!-- Layer 4 · Editorial callout card connected directly to the terminal dot -->
+                <div id="hero-callout-text" class="hero-callout-text" role="region" aria-live="polite" aria-label="Pillar message" hidden>
+                  <div class="hero-callout-eyebrow" id="hero-callout-eyebrow">PILLAR 01</div>
+                  <div class="hero-callout-title" id="hero-callout-title"></div>
+                  <p class="hero-callout-desc" id="hero-callout-desc"></p>
+                </div>
+
+                <div class="hero-emblem-microhint" id="hero-emblem-microhint" aria-hidden="true">
+                  [ Click any leaf or its outer dot ]
+                </div>
               </div>
             </div>
           </div>

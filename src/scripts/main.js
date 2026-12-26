@@ -24,6 +24,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 import { initEmblemAnimation } from './emblem.js';
+import { initHeroEmblem } from './hero-emblem.js';
 import { initPillarsInteractive } from './pillars.js';
 import { initMethodologySequence } from './methodology.js';
 import { initEventsModule } from './events.js';
@@ -142,6 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initialize Page Modules
   initEmblemAnimation();
+  initHeroEmblem();
   initPillarsInteractive();
   initMethodologySequence();
   initEventsModule();

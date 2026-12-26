@@ -85,12 +85,18 @@ export function initPillarsInteractive() {
   const displayNum = document.getElementById('pillar-display-num');
   const indicator = document.getElementById('pillar-accent-bar');
   const practicesList = document.getElementById('pillar-practices-container');
+  const threadsDisplay = document.querySelector('.threads-display');
 
   if (!threadItems.length || !displayTitle) return;
 
   function updatePillar(index) {
     const data = PILLARS_DATA[index];
     if (!data) return;
+
+    // Update watermark numeral on display container
+    if (threadsDisplay) {
+      threadsDisplay.setAttribute('data-watermark', data.number);
+    }
 
     // Update active tab styles
     threadItems.forEach((item, i) => {

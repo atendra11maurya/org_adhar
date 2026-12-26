@@ -4,34 +4,73 @@
 
 /* Hero Section */
 .hero-section {
-  padding-top: clamp(7.5rem, 14vw, 11rem);
+  padding-top: clamp(6.5rem, 10vw, 8.75rem);
   padding-bottom: clamp(4rem, 8vw, 7.5rem);
   min-height: 92vh;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   position: relative;
+  overflow: hidden;
+}
+
+.hero-section > .container {
+  max-width: none;
+  padding-left: clamp(1.25rem, 4vw, 4.5rem);
+  padding-right: clamp(1.25rem, 4vw, 4.5rem);
+}
+
+@media (min-width: 1200px) {
+  .hero-section > .container {
+    transform: translateX(1in);
+  }
+}
+
+.hero-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  background: 
+    radial-gradient(ellipse 65% 55% at 20% 30%, rgba(255, 255, 255, 0.65) 0%, rgba(245, 241, 232, 0) 75%),
+    radial-gradient(ellipse 40% 40% at 85% 75%, rgba(16, 35, 63, 0.02) 0%, transparent 60%),
+    var(--texture-arch-grid);
+  opacity: 0.75;
 }
 
 .hero-grid {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
-  gap: clamp(1.5rem, 3vw, 2.5rem);
-  align-items: start;
+  gap: clamp(1.75rem, 3.5vw, 3rem);
+  align-items: center;
+  position: relative;
+  z-index: 1;
 }
 
 .hero-typography-col {
-  grid-column: span 8;
+  grid-column: 1 / span 7;
+  grid-row: 1;
   display: flex;
   flex-direction: column;
   gap: 2rem;
+  position: relative;
+  z-index: 2;
 }
 
 .hero-media-col {
-  grid-column: span 4;
+  grid-column: 7 / -1;
+  grid-row: 1;
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  margin-top: 0;
+  pointer-events: none;
 }
 
 .hero-main-title {
@@ -57,8 +96,10 @@
   flex-direction: column;
   gap: 0.75rem;
   max-width: 580px;
-  border-left: 1px solid var(--color-border);
+  border-left: 2px solid var(--color-navy);
   padding-left: 1.5rem;
+  background: linear-gradient(90deg, rgba(16, 35, 63, 0.02) 0%, transparent 100%);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 }
 
 .hero-subhead-title {
@@ -83,50 +124,412 @@
   margin-top: 1rem;
 }
 
-.hero-image-card {
-  background-color: var(--color-bg-card);
-  border: 1px solid var(--color-border);
-  padding: 0.875rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.hero-image-wrap {
-  aspect-ratio: 3 / 4;
-  overflow: hidden;
+/* Interactive Hero Emblem Showcase — oversized, layered, depth-lit, always rotating */
+.hero-emblem-showcase {
   position: relative;
-  background-color: var(--color-bg-subtle);
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  overflow: visible;
+  pointer-events: none;
 }
 
-.hero-image {
+.hero-emblem-stage {
+  /* Logo-space viewBox of the stage (wide layout). JS/CSS swap these for narrow screens. */
+  --vb-x: -36;
+  --vb-y: -26;
+  --vb-w: 860;
+  --vb-h: 660;
+  --hint-y: 632;
+  --hero-bleed-left: 0px;
+  --hero-bleed-right: 0px;
+
+  position: relative;
+  container-type: inline-size;
+  width: min(calc(100% + var(--hero-bleed-right)), 900px);
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: calc(-1 * var(--hero-bleed-right));
+  aspect-ratio: var(--vb-w) / var(--vb-h);
+  overflow: visible;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  pointer-events: none;
+}
+
+.hero-emblem-stage[data-layout="narrow"] {
+  --vb-x: -36;
+  --vb-y: -26;
+  --vb-w: 672;
+  --vb-h: 716;
+  --hint-y: 658;
+  --hero-bleed-left: 0px;
+  --hero-bleed-right: 0px;
+  width: 90%;
+  max-width: 604px;
+  margin: 0 auto 36%;
+}
+
+.emblem-layer {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: transform var(--transition-smooth);
+  overflow: visible;
+  pointer-events: none;
 }
 
-.hero-image-card:hover .hero-image {
-  transform: scale(1.03);
+/* Square box in "logo space" (0..600) positioned inside the stage's viewBox */
+.emblem-geo {
+  position: absolute;
+  left: calc((0 - var(--vb-x)) / var(--vb-w) * 100%);
+  top: calc((0 - var(--vb-y)) / var(--vb-h) * 100%);
+  width: calc(600 / var(--vb-w) * 100%);
+  height: calc(600 / var(--vb-h) * 100%);
+  pointer-events: none;
 }
 
-.hero-image-caption {
-  font-size: 0.6875rem;
+/* The logo — rotation is driven from JS via a composited transform;
+   the cast shadow lives on this static wrapper so light always falls from the top. */
+.emblem-rotor-wrap {
+  filter:
+    drop-shadow(0 24px 22px rgba(16, 35, 63, 0.22))
+    drop-shadow(0 9px 10px rgba(16, 35, 63, 0.16))
+    drop-shadow(0 2px 2px rgba(16, 35, 63, 0.14));
+}
+
+.hero-emblem-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: 50% 50%;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.hero-emblem-ring {
+  pointer-events: none;
+  transition: opacity 320ms ease;
+}
+
+.hero-emblem-svg.has-selection .hero-emblem-ring {
+  opacity: 0.84;
+}
+
+.hero-emblem-fin,
+.hero-emblem-dot {
+  pointer-events: auto;
+  cursor: pointer;
+  outline: none;
+  transition:
+    transform 340ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 280ms ease,
+    filter 280ms ease;
+}
+
+.hero-emblem-fin:hover,
+.hero-emblem-fin:focus-visible,
+.hero-emblem-fin.is-paired-hover {
+  transform: scale(1.065);
+  filter: url(#fin-glow);
+}
+
+.hero-emblem-dot:hover,
+.hero-emblem-dot:focus-visible,
+.hero-emblem-dot.is-paired-hover {
+  transform: scale(1.28);
+}
+
+.hero-emblem-dot .dot-rim {
+  filter: drop-shadow(0 2px 3px rgba(16, 35, 63, 0.22));
+  transition: stroke 240ms ease, stroke-width 240ms ease;
+}
+
+.hero-emblem-dot:hover .dot-rim,
+.hero-emblem-dot.is-paired-hover .dot-rim,
+.hero-emblem-dot.is-active .dot-rim {
+  stroke: var(--callout-color, var(--color-navy));
+  stroke-width: 1.8px;
+}
+
+.hero-emblem-fin:focus-visible .fin-hit-area,
+.hero-emblem-dot:focus-visible .dot-hit-area {
+  stroke: var(--color-navy);
+  stroke-width: 2px;
+  stroke-dasharray: 4 5;
+}
+
+.dot-aura {
+  transition: opacity 280ms ease;
+}
+
+/* Dim siblings while one leaf/dot is selected so the active pair + its line pop */
+.hero-emblem-svg.has-selection .hero-emblem-fin {
+  opacity: 0.42;
+}
+
+.hero-emblem-svg.has-selection .hero-emblem-dot {
+  opacity: 0.45;
+}
+
+.hero-emblem-svg.has-selection .hero-emblem-fin:hover,
+.hero-emblem-svg.has-selection .hero-emblem-fin.is-paired-hover,
+.hero-emblem-svg.has-selection .hero-emblem-dot:hover,
+.hero-emblem-svg.has-selection .hero-emblem-dot.is-paired-hover {
+  opacity: 0.88;
+}
+
+.hero-emblem-svg.has-selection .hero-emblem-fin.is-active {
+  opacity: 1;
+  transform: scale(1.085);
+  filter: url(#fin-glow);
+}
+
+.hero-emblem-svg.has-selection .hero-emblem-dot.is-active {
+  opacity: 1;
+  transform: scale(1.32);
+}
+
+/* ---- Leader line, origin node and terminal dot ---- */
+.emblem-callout-layer {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 260ms ease, visibility 0s linear 260ms;
+}
+
+.emblem-callout-layer.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 260ms ease;
+}
+
+.hero-callout-halo {
+  stroke: #FCF9F2;
+  stroke-opacity: 0.92;
+  stroke-width: 6px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hero-callout-line {
+  stroke: var(--callout-color, var(--color-navy));
+  stroke-width: 2.25px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 2px rgba(16, 35, 63, 0.2));
+}
+
+.hero-callout-halo,
+.hero-callout-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.hero-callout-halo.is-drawing,
+.hero-callout-line.is-drawing {
+  animation: callout-line-draw 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes callout-line-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.hero-callout-origin {
+  fill: var(--callout-color, var(--color-navy));
+  stroke: #FCF9F2;
+  stroke-width: 2.6px;
+  filter: drop-shadow(0 2px 3px rgba(16, 35, 63, 0.28));
+}
+
+.hero-callout-origin-halo {
+  fill: var(--callout-color, var(--color-navy));
+  opacity: 0.2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: callout-dot-pulse 2.2s ease-in-out infinite;
+}
+
+.hero-callout-dot {
+  fill: var(--callout-color, var(--color-navy));
+  stroke: #FCF9F2;
+  stroke-width: 2.6px;
+  filter: drop-shadow(0 3px 4px rgba(16, 35, 63, 0.28));
+}
+
+.hero-callout-dot-halo {
+  fill: var(--callout-color, var(--color-navy));
+  opacity: 0.18;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: callout-dot-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes callout-dot-pulse {
+  0%, 100% {
+    transform: scale(0.8);
+    opacity: 0.24;
+  }
+  50% {
+    transform: scale(1.38);
+    opacity: 0.06;
+  }
+}
+
+/* ---- Editorial Callout Card Connected Directly to the Terminal Dot ---- */
+.hero-callout-text {
+  position: absolute;
+  z-index: 5;
+  width: clamp(140px, 21cqw, 224px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.34em;
+  padding: 0.9rem 1.05rem;
+  background-color: rgba(252, 249, 242, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(158, 130, 86, 0.3);
+  border-radius: 4px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 16px 36px -12px rgba(16, 35, 63, 0.16),
+    0 4px 10px -2px rgba(16, 35, 63, 0.06);
+  pointer-events: none;
+  font-size: clamp(0.66rem, 1.56cqw, 0.88rem);
+}
+
+.hero-callout-text[hidden] {
+  display: none;
+}
+
+.hero-callout-text.is-entering {
+  animation: callout-text-reveal 420ms 120ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes callout-text-reveal {
+  from {
+    opacity: 0;
+    transform: var(--callout-from, translate(10px, -50%));
+  }
+  to {
+    opacity: 1;
+    transform: var(--callout-to, translate(10px, -50%));
+  }
+}
+
+.hero-callout-text[data-align="right"] {
+  border-left: 2.5px solid var(--callout-color, var(--color-navy));
+  --callout-from: translate(20px, -50%);
+  --callout-to: translate(10px, -50%);
+  transform: translate(10px, -50%);
+  text-align: left;
+  align-items: flex-start;
+}
+
+.hero-callout-text[data-align="bottom"] {
+  border-top: 2.5px solid var(--callout-color, var(--color-navy));
+  --callout-from: translate(-50%, 0px);
+  --callout-to: translate(-50%, 10px);
+  width: min(92cqw, 360px);
+  transform: translate(-50%, 10px);
+  text-align: center;
+  align-items: center;
+  font-size: clamp(0.72rem, 3.2cqw, 0.92rem);
+}
+
+.hero-callout-eyebrow {
+  font-size: 0.78em;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--callout-color, var(--color-navy));
+  line-height: 1.2;
+}
+
+.hero-callout-title {
+  font-size: 1.18em;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  line-height: 1.24;
+  letter-spacing: -0.012em;
+  color: var(--color-navy);
+}
+
+.hero-callout-desc {
+  font-size: 0.96em;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.hero-emblem-microhint {
+  position: absolute;
+  left: calc((300 - var(--vb-x)) / var(--vb-w) * 100%);
+  top: calc((var(--hint-y) - var(--vb-y)) / var(--vb-h) * 100%);
+  transform: translate(-50%, -50%);
+  font-size: clamp(0.58rem, 1.25cqw, 0.7rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--color-text-muted);
-  display: flex;
-  justify-content: space-between;
+  opacity: 0.78;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 260ms ease;
+}
+
+.hero-emblem-stage.has-active-callout .hero-emblem-microhint {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-callout-origin-halo,
+  .hero-callout-dot-halo,
+  .hero-callout-halo.is-drawing,
+  .hero-callout-line.is-drawing,
+  .hero-callout-text.is-entering {
+    animation: none;
+  }
 }
 
 /* Institutional Identity Moment */
 .identity-statement-section {
-  background-color: var(--color-bg-subtle);
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-bg-stone);
+  background-image: 
+    linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0%, rgba(236, 231, 220, 0.45) 100%),
+    var(--texture-mineral-stone);
+  border-top: 1px solid rgba(16, 35, 63, 0.12);
+  border-bottom: 1px solid rgba(16, 35, 63, 0.12);
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.65), 
+    inset 0 -1px 0 rgba(255, 255, 255, 0.45);
   padding-top: clamp(4.5rem, 8vw, 7.5rem);
   padding-bottom: clamp(4.5rem, 8vw, 7.5rem);
+  position: relative;
+  overflow: hidden;
+}
+
+.identity-statement-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background-image: var(--texture-paper-grain);
+  background-size: 180px 180px;
+  opacity: 0.4;
+  z-index: 0;
+}
+
+.identity-statement-section .container {
+  position: relative;
+  z-index: 1;
 }
 
 .statement-grid {
@@ -150,6 +553,8 @@
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
+  padding-left: clamp(1rem, 2vw, 2rem);
+  border-left: 1px solid rgba(16, 35, 63, 0.12);
 }
 
 .statement-text {
@@ -169,10 +574,16 @@
 /* Recruitment CTA Banner */
 .recruitment-banner {
   background-color: var(--color-navy);
+  background-image: 
+    radial-gradient(ellipse 65% 75% at 15% 20%, rgba(30, 58, 99, 0.45) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 50% at 85% 80%, rgba(10, 22, 40, 0.6) 0%, transparent 60%),
+    var(--texture-arch-grid-dark);
   color: var(--color-bg-base);
   padding: clamp(4.5rem, 7vw, 7rem) 0;
   position: relative;
   overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .recruitment-banner-grid {
@@ -214,29 +625,40 @@
 }
 
 .recruitment-action-box {
-  background-color: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  background-color: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 12px 36px rgba(0, 0, 0, 0.22);
   padding: 2.5rem;
   border-radius: var(--radius-md);
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
   min-width: 0;
+  position: relative;
 }
 
 /* Responsive adjustments */
+@media (max-width: 1199px) {
+  .hero-typography-col {
+    grid-column: 1 / -1;
+  }
+  .hero-media-col {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-top: 0.5rem;
+    width: 100%;
+  }
+}
+
 @media (max-width: 1024px) {
   .hero-section {
     min-height: auto;
     padding-top: clamp(6.5rem, 12vw, 9rem);
     padding-bottom: clamp(3rem, 6vw, 5rem);
-  }
-  .hero-typography-col {
-    grid-column: span 12;
-  }
-  .hero-media-col {
-    grid-column: span 12;
-    max-width: 100%;
   }
   .statement-grid,
   .recruitment-banner-grid {
@@ -261,8 +683,5 @@
   }
   .recruitment-action-box {
     padding: clamp(1.25rem, 4vw, 2rem);
-  }
-  .hero-image-wrap {
-    aspect-ratio: 4 / 3;
   }
 }

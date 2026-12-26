@@ -1,0 +1,297 @@
+/* ==========================================================================
+   AADHARSHILA — TEXTURE & SURFACE SYSTEM
+   Subtle visual richness, depth, tactile surfaces, and architectural linework.
+   Intensity calibrated strictly to 2-5% opacity (discovered rather than announced).
+   ========================================================================== */
+
+:root {
+  /* --------------------------------------------------------------------------
+     A. Fine Paper Grain Texture (SVG Procedural Noise)
+     Ultrafine handmade paper / editorial publication grain (~2.5% opacity)
+     -------------------------------------------------------------------------- */
+  --texture-paper-grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.06  0 0 0 0 0.14  0 0 0 0 0.25  0 0 0 0.035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+
+  /* --------------------------------------------------------------------------
+     B. Architectural Grid Patterns
+     Inspired by technical blueprints and architectural drafting linework (3-4% opacity)
+     -------------------------------------------------------------------------- */
+  --texture-arch-grid: 
+    linear-gradient(to right, rgba(16, 35, 63, 0.035) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(to bottom, rgba(16, 35, 63, 0.035) 1px, transparent 1px) 0 0 / 44px 44px,
+    radial-gradient(circle 1.5px at 0 0, rgba(16, 35, 63, 0.08) 1.5px, transparent 0) 0 0 / 132px 132px;
+
+  --texture-arch-grid-dense: 
+    linear-gradient(to right, rgba(16, 35, 63, 0.03) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(to bottom, rgba(16, 35, 63, 0.03) 1px, transparent 1px) 0 0 / 24px 24px;
+
+  --texture-arch-grid-dark: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 44px 44px,
+    radial-gradient(circle 1.5px at 0 0, rgba(255, 255, 255, 0.1) 1.5px, transparent 0) 0 0 / 132px 132px;
+
+  /* --------------------------------------------------------------------------
+     C. Mineral and Stone-Inspired Texture
+     Foundational material stippling (2.5-3.5% opacity) evoking honed stone
+     -------------------------------------------------------------------------- */
+  --texture-mineral-stone:
+    radial-gradient(rgba(16, 35, 63, 0.035) 0.75px, transparent 0.75px) 0 0 / 19px 19px,
+    radial-gradient(rgba(163, 150, 134, 0.04) 1px, transparent 1px) 9px 9px / 29px 29px,
+    radial-gradient(rgba(23, 23, 23, 0.025) 0.65px, transparent 0.65px) 15px 7px / 43px 43px;
+
+  /* --------------------------------------------------------------------------
+     D. Topographic Contour Patterns
+     Organic survey contour lines (3-4% opacity)
+     -------------------------------------------------------------------------- */
+  --texture-topographic: url("data:image/svg+xml,%3Csvg width='320' height='320' viewBox='0 0 320 320' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M-20 60 C50 35, 110 85, 170 65 C230 45, 270 95, 340 70' stroke='%2310233F' stroke-opacity='0.035' stroke-width='0.75' fill='none'/%3E%3Cpath d='M-20 120 C60 95, 120 145, 180 125 C240 105, 280 155, 340 135' stroke='%2310233F' stroke-opacity='0.035' stroke-width='0.75' fill='none'/%3E%3Cpath d='M-20 180 C70 155, 110 215, 170 185 C230 155, 280 205, 340 185' stroke='%2310233F' stroke-opacity='0.035' stroke-width='0.75' fill='none'/%3E%3Cpath d='M-20 240 C40 220, 120 260, 190 230 C250 200, 270 250, 340 235' stroke='%2310233F' stroke-opacity='0.035' stroke-width='0.75' fill='none'/%3E%3Ccircle cx='160' cy='160' r='75' stroke='%2310233F' stroke-opacity='0.025' stroke-width='0.75' stroke-dasharray='4 6' fill='none'/%3E%3Ccircle cx='160' cy='160' r='115' stroke='%2310233F' stroke-opacity='0.02' stroke-width='0.75' fill='none'/%3E%3C/svg%3E");
+
+  /* --------------------------------------------------------------------------
+     E. Fine Diagonal Patterns & Micro-Crosshatching (2.5-3% opacity)
+     -------------------------------------------------------------------------- */
+  --texture-diagonal-hatch: 
+    repeating-linear-gradient(45deg, rgba(16, 35, 63, 0.025) 0, rgba(16, 35, 63, 0.025) 1px, transparent 1px, transparent 18px);
+
+  --texture-micro-crosshatch: 
+    repeating-linear-gradient(45deg, rgba(16, 35, 63, 0.02) 0, rgba(16, 35, 63, 0.02) 1px, transparent 1px, transparent 20px),
+    repeating-linear-gradient(-45deg, rgba(16, 35, 63, 0.015) 0, rgba(16, 35, 63, 0.015) 1px, transparent 1px, transparent 20px);
+}
+
+/* ==========================================================================
+   SURFACE LAYER PSEUDO-ELEMENT BASE
+   Keeps all textures strictly non-interactive and behind content
+   ========================================================================== */
+.surface-textured {
+  position: relative;
+}
+
+.surface-textured::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: inherit;
+}
+
+/* Make sure all direct content sits cleanly above background textures */
+.surface-textured > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* --------------------------------------------------------------------------
+   SURFACE CLASSES
+   -------------------------------------------------------------------------- */
+
+/* 1. Paper Grain Surface */
+.surface-grain {
+  position: relative;
+  background-color: var(--color-bg-card);
+}
+.surface-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: inherit;
+  background-image: var(--texture-paper-grain);
+  background-size: 180px 180px;
+  background-repeat: repeat;
+  opacity: 0.85;
+}
+
+/* 2. Architectural Grid Surface */
+.surface-grid {
+  position: relative;
+  background-color: var(--color-bg-card);
+}
+.surface-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: inherit;
+  background: var(--texture-arch-grid);
+}
+
+/* 3. Mineral Stone Surface */
+.surface-stone {
+  position: relative;
+  background-color: var(--color-bg-card);
+}
+.surface-stone::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: inherit;
+  background: var(--texture-mineral-stone);
+}
+
+/* 4. Topographic Contour Surface */
+.surface-contour {
+  position: relative;
+  background-color: var(--color-bg-card);
+}
+.surface-contour::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: inherit;
+  background-image: var(--texture-topographic);
+  background-size: 320px 320px;
+  background-repeat: repeat;
+}
+
+/* 5. Diagonal Crosshatch Surface */
+.surface-diagonal {
+  position: relative;
+  background-color: var(--color-bg-card);
+}
+.surface-diagonal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: inherit;
+  background: var(--texture-diagonal-hatch);
+}
+
+/* 6. Clean Tonal Surface */
+.surface-clean-tonal {
+  position: relative;
+  background: linear-gradient(175deg, #FFFFFF 0%, var(--color-bg-card) 55%, var(--color-bg-subtle) 100%);
+  border: 1px solid var(--color-border);
+}
+
+/* ==========================================================================
+   OVERSIZED WATERMARK NUMERALS
+   Discreet, elegant background numerals (3-4% opacity) for threads and stages
+   ========================================================================== */
+[data-watermark] {
+  position: relative;
+  overflow: hidden;
+}
+
+[data-watermark]::after {
+  content: attr(data-watermark);
+  position: absolute;
+  right: clamp(1rem, 2.5vw, 2.25rem);
+  top: clamp(0.5rem, 1.5vw, 1.5rem);
+  font-family: var(--font-sans);
+  font-size: clamp(4.5rem, 9vw, 8rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-navy);
+  opacity: 0.038;
+  letter-spacing: -0.06em;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  transition: opacity var(--transition-smooth), transform var(--transition-smooth);
+}
+
+[data-watermark]:hover::after {
+  opacity: 0.055;
+  transform: translateY(-2px);
+}
+
+/* Dark background watermark */
+[data-watermark-dark]::after {
+  color: #FFFFFF !important;
+  opacity: 0.045 !important;
+}
+
+/* ==========================================================================
+   ARCHITECTURAL DRAFTING ACCENTS & CORNER TICKS
+   ========================================================================== */
+.has-drafting-ticks {
+  position: relative;
+}
+
+.has-drafting-ticks::before,
+.has-drafting-ticks::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.35;
+}
+
+.has-drafting-ticks::before {
+  top: 8px;
+  left: 8px;
+  border-top: 1px solid var(--color-navy);
+  border-left: 1px solid var(--color-navy);
+}
+
+.has-drafting-ticks::after {
+  bottom: 8px;
+  right: 8px;
+  border-bottom: 1px solid var(--color-navy);
+  border-right: 1px solid var(--color-navy);
+}
+
+/* Editorial hairline rule with center accent */
+.editorial-hairline {
+  position: relative;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--color-border) 20%, var(--color-border) 80%, transparent 100%);
+  margin: 0;
+  border: none;
+}
+
+/* ==========================================================================
+   LIGHTING, SHADOWS & TACTILE DEPTH
+   ========================================================================== */
+.tactile-card {
+  position: relative;
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    0 1px 2px rgba(16, 35, 63, 0.02),
+    0 6px 18px -2px rgba(16, 35, 63, 0.04);
+  transition: 
+    transform var(--transition-smooth),
+    box-shadow var(--transition-smooth),
+    border-color var(--transition-smooth);
+}
+
+.tactile-card:hover {
+  transform: translateY(-2.5px);
+  border-color: rgba(16, 35, 63, 0.22);
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 3px 6px rgba(16, 35, 63, 0.03),
+    0 12px 28px -4px rgba(16, 35, 63, 0.07);
+}
+
+/* Respect user motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .tactile-card:hover,
+  [data-watermark]:hover::after {
+    transform: none !important;
+  }
+}
+
