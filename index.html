@@ -117,37 +117,43 @@
                 <svg class="emblem-layer emblem-backdrop" id="emblem-backdrop" viewBox="-36 -26 860 660" aria-hidden="true" focusable="false">
                   <defs>
                     <radialGradient id="eb-glow" cx="50%" cy="50%" r="50%">
-                      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".92" />
-                      <stop offset=".55" stop-color="#FBF6EA" stop-opacity=".55" />
+                      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".55" />
+                      <stop offset=".55" stop-color="#FBF6EA" stop-opacity=".3" />
                       <stop offset="1" stop-color="#FBF6EA" stop-opacity="0" />
                     </radialGradient>
-                    <radialGradient id="eb-plate" cx=".36" cy=".28" r=".95">
-                      <stop offset="0" stop-color="#FFFFFF" />
-                      <stop offset=".58" stop-color="#F7F2E7" />
-                      <stop offset="1" stop-color="#E8DEC9" />
+                    <radialGradient id="eb-plate" cx=".42" cy=".36" r=".72">
+                      <stop offset="0" stop-color="#FEFEFC" />
+                      <stop offset=".55" stop-color="#F8F6F1" />
+                      <stop offset="1" stop-color="#EEEAE0" />
                     </radialGradient>
                     <linearGradient id="eb-plate-edge" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".92" />
-                      <stop offset=".5" stop-color="#C9B48C" stop-opacity=".35" />
-                      <stop offset="1" stop-color="#10233F" stop-opacity=".26" />
+                      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".95" />
+                      <stop offset=".5" stop-color="#C9B48C" stop-opacity=".3" />
+                      <stop offset="1" stop-color="#10233F" stop-opacity=".36" />
                     </linearGradient>
                     <radialGradient id="eb-plate-vignette" cx=".5" cy=".5" r=".5">
                       <stop offset=".72" stop-color="#10233F" stop-opacity="0" />
-                      <stop offset="1" stop-color="#10233F" stop-opacity=".09" />
+                      <stop offset="1" stop-color="#10233F" stop-opacity=".08" />
                     </radialGradient>
                     <filter id="eb-blur" x="-30%" y="-300%" width="160%" height="700%">
                       <feGaussianBlur stdDeviation="11" />
                     </filter>
-                    <filter id="eb-plate-shadow" x="-20%" y="-20%" width="140%" height="150%">
-                      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#10233F" flood-opacity=".18" />
+                    <filter id="eb-plate-shadow" x="-30%" y="-30%" width="160%" height="170%">
+                      <feDropShadow in="SourceGraphic" dx="0" dy="20" stdDeviation="22" flood-color="#10233F" flood-opacity=".24" result="shadowFar" />
+                      <feDropShadow in="SourceGraphic" dx="0" dy="5" stdDeviation="7" flood-color="#10233F" flood-opacity=".14" result="shadowNear" />
+                      <feMerge>
+                        <feMergeNode in="shadowFar" />
+                        <feMergeNode in="shadowNear" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
                     </filter>
                   </defs>
 
                   <circle cx="300" cy="300" r="355" fill="url(#eb-glow)" />
-                  <ellipse cx="300" cy="604" rx="205" ry="14" fill="#10233F" fill-opacity=".28" filter="url(#eb-blur)" />
+                  <ellipse cx="300" cy="604" rx="205" ry="14" fill="#10233F" fill-opacity=".32" filter="url(#eb-blur)" />
 
                   <!-- Fixed precision outer scope / dial rings -->
-                  <g class="emblem-fixed-scope">
+                  <g class="emblem-fixed-scope" opacity="0.5">
                     <circle cx="300" cy="300" r="268" fill="none" stroke="rgba(16,35,63,0.12)" stroke-width="0.9" stroke-dasharray="2 5" />
                     <circle cx="300" cy="300" r="283" fill="none" stroke="rgba(158,130,86,0.38)" stroke-width="1.1" />
                     <circle cx="300" cy="300" r="298" fill="none" stroke="rgba(16,35,63,0.18)" stroke-width="1" />
@@ -227,10 +233,6 @@
                     <path d="M545.9,478.7 A304,304 0 0,1 478.7,545.9" fill="none" stroke="#9E8256" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round" />
                     <path d="M121.3,545.9 A304,304 0 0,1 54.1,478.7" fill="none" stroke="#9E8256" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round" />
                     <path d="M54.1,121.3 A304,304 0 0,1 121.3,54.1" fill="none" stroke="#9E8256" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round" />
-                    <text x="300.0" y="-17.0" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="600" letter-spacing="0.1em" fill="rgba(16,35,63,0.38)" font-family="Plus Jakarta Sans, sans-serif">00°</text>
-                    <text x="617.0" y="300.0" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="600" letter-spacing="0.1em" fill="rgba(16,35,63,0.38)" font-family="Plus Jakarta Sans, sans-serif">90°</text>
-                    <text x="300.0" y="617.0" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="600" letter-spacing="0.1em" fill="rgba(16,35,63,0.38)" font-family="Plus Jakarta Sans, sans-serif">180°</text>
-                    <text x="-17.0" y="300.0" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="600" letter-spacing="0.1em" fill="rgba(16,35,63,0.38)" font-family="Plus Jakarta Sans, sans-serif">270°</text>
                   </g>
 
                   <!-- Sculpted warm parchment medallion plate -->
@@ -239,10 +241,10 @@
                   </g>
                   <circle cx="300" cy="300" r="238" fill="url(#eb-plate-vignette)" />
                   <circle cx="300" cy="300" r="238" fill="none" stroke="url(#eb-plate-edge)" stroke-width="3" />
-                  <circle cx="300" cy="300" r="222" fill="none" stroke="#9E8256" stroke-opacity=".24" stroke-width=".9" stroke-dasharray="2 5" />
+                  <circle cx="300" cy="300" r="222" fill="none" stroke="#9E8256" stroke-opacity=".12" stroke-width=".9" stroke-dasharray="2 5" />
 
                   <!-- Fixed inner reticle rings & broken cardinal crosshair lines -->
-                  <g class="emblem-fixed-reticle">
+                  <g class="emblem-fixed-reticle" opacity="0.5">
                     <circle cx="300" cy="300" r="160" fill="none" stroke="rgba(16,35,63,0.06)" stroke-width="0.8" />
                     <circle cx="300" cy="300" r="82" fill="none" stroke="rgba(16,35,63,0.06)" stroke-width="0.8" stroke-dasharray="3 4" />
                     <line x1="300.0" y1="272.0" x2="300.0" y2="228.0" stroke="#10233F" stroke-opacity="0.055" stroke-width="0.75" />
@@ -455,6 +457,7 @@
                       <use href="#ring-body" fill="url(#ls-ring)" fill-rule="evenodd" />
                     </g>
 
+                    <g class="hero-emblem-figures" transform="translate(300 300) scale(1.1) translate(-300 -300)">
                     <g
                       class="hero-emblem-fin"
                       data-fin="0"
@@ -559,6 +562,7 @@
                       <circle cx="246.5" cy="319.0" r="17.8" fill="none" stroke="url(#lr-4)" stroke-width="1.0" />
                       <ellipse cx="240.4" cy="311.9" rx="6.4" ry="3.9" transform="rotate(-32 240.4 311.9)" fill="url(#spec)" />
                     </g>
+                    </g>
 
                     <!-- Five outer colored dots locked directly to their same-color leaves -->
                     <g class="hero-emblem-dots">
@@ -572,7 +576,7 @@
                       aria-label="Indicator dot 1: Self-Awareness and Growth Mindset. Activate to reveal its message."
                       style="transform-origin: 62.5px 146.2px;"
                     >
-                      <circle class="dot-hit-area" cx="62.5" cy="146.2" r="18" fill="transparent" />
+                      <circle class="dot-hit-area" cx="62.5" cy="146.2" r="52" fill="transparent" />
                       <circle class="dot-rim" cx="62.5" cy="146.2" r="8.5" fill="#FCF9F2" stroke="rgba(16,35,63,0.16)" stroke-width="0.9" />
                       <circle class="dot-core" cx="62.5" cy="146.2" r="6.2" fill="url(#dg-0)" />
                     </g>
@@ -587,7 +591,7 @@
                       aria-label="Indicator dot 2: Confidence and Articulate Speech. Activate to reveal its message."
                       style="transform-origin: 332.2px 18.8px;"
                     >
-                      <circle class="dot-hit-area" cx="332.2" cy="18.8" r="18" fill="transparent" />
+                      <circle class="dot-hit-area" cx="332.2" cy="18.8" r="52" fill="transparent" />
                       <circle class="dot-rim" cx="332.2" cy="18.8" r="8.5" fill="#FCF9F2" stroke="rgba(16,35,63,0.16)" stroke-width="0.9" />
                       <circle class="dot-core" cx="332.2" cy="18.8" r="6.2" fill="url(#dg-1)" />
                     </g>
@@ -602,7 +606,7 @@
                       aria-label="Indicator dot 3: Empathy and Emotional Intelligence. Activate to reveal its message."
                       style="transform-origin: 559.1px 186.1px;"
                     >
-                      <circle class="dot-hit-area" cx="559.1" cy="186.1" r="18" fill="transparent" />
+                      <circle class="dot-hit-area" cx="559.1" cy="186.1" r="52" fill="transparent" />
                       <circle class="dot-rim" cx="559.1" cy="186.1" r="8.5" fill="#FCF9F2" stroke="rgba(16,35,63,0.16)" stroke-width="0.9" />
                       <circle class="dot-core" cx="559.1" cy="186.1" r="6.2" fill="url(#dg-2)" />
                     </g>
@@ -617,7 +621,7 @@
                       aria-label="Indicator dot 4: Courage, Compassion and Leadership. Activate to reveal its message."
                       style="transform-origin: 501.3px 499.0px;"
                     >
-                      <circle class="dot-hit-area" cx="501.3" cy="499.0" r="18" fill="transparent" />
+                      <circle class="dot-hit-area" cx="501.3" cy="499.0" r="52" fill="transparent" />
                       <circle class="dot-rim" cx="501.3" cy="499.0" r="8.5" fill="#FCF9F2" stroke="rgba(16,35,63,0.16)" stroke-width="0.9" />
                       <circle class="dot-core" cx="501.3" cy="499.0" r="6.2" fill="url(#dg-3)" />
                     </g>
@@ -632,7 +636,7 @@
                       aria-label="Indicator dot 5: Integrity and Ethical Values. Activate to reveal its message."
                       style="transform-origin: 112.0px 511.6px;"
                     >
-                      <circle class="dot-hit-area" cx="112.0" cy="511.6" r="18" fill="transparent" />
+                      <circle class="dot-hit-area" cx="112.0" cy="511.6" r="52" fill="transparent" />
                       <circle class="dot-rim" cx="112.0" cy="511.6" r="8.5" fill="#FCF9F2" stroke="rgba(16,35,63,0.16)" stroke-width="0.9" />
                       <circle class="dot-core" cx="112.0" cy="511.6" r="6.2" fill="url(#dg-4)" />
                     </g>
@@ -657,8 +661,8 @@
                   <p class="hero-callout-desc" id="hero-callout-desc"></p>
                 </div>
 
-                <div class="hero-emblem-microhint" id="hero-emblem-microhint" aria-hidden="true">
-                  [ Click any leaf or its outer dot ]
+                <div class="hero-emblem-microhint" id="hero-emblem-microhint">
+                  Tap a figure or its dot
                 </div>
               </div>
             </div>
