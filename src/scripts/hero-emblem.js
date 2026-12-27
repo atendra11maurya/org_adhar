@@ -429,6 +429,37 @@ export function initHeroEmblem() {
     text.classList.remove('is-entering');
   }
 
+  function scrollCalloutIntoView() {
+    if (layoutName !== 'narrow' || activeIndex === null || !activeDock) return;
+
+    const L = LAYOUTS[layoutName];
+    const heroSection = stage.closest('.hero-section');
+    const header = document.getElementById('site-header');
+    const headerHeight = header ? header.getBoundingClientRect().height : 0;
+    const stageRect = stage.getBoundingClientRect();
+    const dockTopPx = stageRect.top + (((activeDock.y - L.vb.y) / L.vb.h) * stageRect.height);
+    const cardTopDoc = window.scrollY + dockTopPx + 10;
+    const cardBottomDoc = cardTopDoc + text.offsetHeight;
+    const viewBottomDoc = window.scrollY + window.innerHeight;
+
+    // Only scroll if the card is not already fully visible in the viewport
+    if (cardBottomDoc + 16 <= viewBottomDoc) return;
+
+    const heroPadBottom = heroSection ? (parseFloat(getComputedStyle(heroSection).paddingBottom) || 0) : 24;
+    const heroBottomDoc = heroSection ? window.scrollY + heroSection.getBoundingClientRect().bottom : cardBottomDoc + 24;
+    const targetHeroEndDoc = Math.max(heroBottomDoc, cardBottomDoc + heroPadBottom);
+    const maxScrollForCardTop = Math.max(0, cardTopDoc - headerHeight - 12);
+    const targetScrollY = Math.min(Math.max(0, targetHeroEndDoc - window.innerHeight), maxScrollForCardTop);
+
+    if (targetScrollY <= window.scrollY + 1) return;
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({
+      top: Math.round(targetScrollY),
+      behavior: prefersReduced ? 'auto' : 'smooth'
+    });
+  }
+
   function select(index) {
     if (activeIndex === index) {
       clearSelection(true);
@@ -475,6 +506,8 @@ export function initHeroEmblem() {
     text.classList.remove('is-entering');
     void text.offsetWidth;
     text.classList.add('is-entering');
+
+    scrollCalloutIntoView();
   }
 
   fins.forEach((fin) => {
