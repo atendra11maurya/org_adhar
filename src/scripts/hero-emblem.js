@@ -47,9 +47,9 @@ const MESSAGES = [
 
 const LAYOUTS = {
   wide: {
-    vb: { x: -36, y: -26, w: 860, h: 660 },
-    docks: { top: { x: 626, y: 148 }, bottom: { x: 626, y: 468 } },
-    align: 'right'
+    vb: { x: -240, y: -26, w: 880, h: 660 },
+    docks: { top: { x: -175, y: 636 }, bottom: { x: -175, y: 636 } },
+    align: 'bottom'
   },
   narrow: {
     vb: { x: -36, y: -26, w: 672, h: 716 },
@@ -237,51 +237,47 @@ export function initHeroEmblem() {
     const ry = Math.sin(theta);
 
     if (layoutName === 'wide') {
-      const isTopDock = D.y < CENTER;
-      // Right-half dot: smoothly leave the outer ring radially/rightward directly to D
-      if (S.x >= CENTER - 2) {
-        activeArcBranch = isTopDock ? 'top' : 'bottom';
+      // Lower-left dot: direct smooth outward Bezier curving down straight into the top-edge dot
+      if (S.x <= CENTER + 2 && S.y >= CENTER + 10) {
+        activeArcBranch = 'bottom';
         const dist = Math.hypot(D.x - S.x, D.y - S.y);
-        const out = Math.min(46, Math.max(18, dist * 0.24));
-        const reach = Math.min(92, Math.max(28, dist * 0.42));
-        const c1 = { x: S.x + Math.max(out * rx, out * 0.35), y: S.y + out * ry };
-        const c2 = { x: D.x - reach, y: D.y };
+        const out = Math.min(44, Math.max(18, dist * 0.22));
+        const c1 = { x: S.x + Math.min(out * rx, -out * 0.35), y: S.y + Math.max(out * ry, out * 0.25) };
+        const c2 = { x: D.x, y: D.y - Math.min(68, Math.max(28, dist * 0.42)) };
         return `M${S.x.toFixed(1)},${S.y.toFixed(1)} C${c1.x.toFixed(1)},${c1.y.toFixed(1)} ${c2.x.toFixed(1)},${c2.y.toFixed(1)} ${D.x.toFixed(1)},${D.y.toFixed(1)}`;
       }
 
-      // Left-half dot: trace cleanly along the fixed r=283 scope track to the exit angle
-      // Use small hysteresis near the left horizontal axis to avoid sudden flips
+      // All other dots: trace cleanly along the fixed r=283 scope track around the outer perimeter
+      // to exit angle +148° (lower-left) or +128° (bottom-left), never crossing inside the logo!
       let branch = activeArcBranch;
-      if (branch !== 'top' && branch !== 'bottom') {
-        branch = S.y < CENTER ? 'top' : 'bottom';
-      } else if (branch === 'top' && S.y > CENTER + 18) {
+      if (branch !== 'left' && branch !== 'bottom') {
+        // Choose shorter arc around the r=283 track
+        branch = S.x < CENTER || S.y < CENTER - 120 ? 'left' : 'bottom';
+      } else if (branch === 'left' && S.x > CENTER + 40 && S.y > CENTER - 20) {
         branch = 'bottom';
-      } else if (branch === 'bottom' && S.y < CENTER - 18) {
-        branch = 'top';
+      } else if (branch === 'bottom' && S.x < CENTER - 40 && S.y < CENTER + 20) {
+        branch = 'left';
       }
       activeArcBranch = branch;
 
-      const exitDeg = branch === 'top' ? -38 : 38;
+      const exitDeg = 148;
       const exitRad = (exitDeg * Math.PI) / 180;
       const E = {
         x: CENTER + R_DOT * Math.cos(exitRad),
         y: CENTER + R_DOT * Math.sin(exitRad)
       };
 
-      // Tangent direction along the ring toward the exit point
-      const sweep = branch === 'top' ? 1 : 0; // 1 = clockwise (over top), 0 = counter-clockwise (under bottom)
-      // Angular delta in the chosen sweep direction
-      let delta = branch === 'top' ? normalizeRad(exitRad - theta) : normalizeRad(theta - exitRad);
+      const sweep = branch === 'left' ? 0 : 1; // 0 = CCW down left side, 1 = CW under bottom
+      let delta = branch === 'left' ? normalizeRad(theta - exitRad) : normalizeRad(exitRad - theta);
       if (delta < 0) delta += Math.PI * 2;
       const largeArc = delta > Math.PI ? 1 : 0;
 
-      // Smooth tangent vector leaving E along the ring direction
-      const tx = branch === 'top' ? -Math.sin(exitRad) : Math.sin(exitRad);
-      const ty = branch === 'top' ? Math.cos(exitRad) : -Math.cos(exitRad);
+      const tx = branch === 'left' ? Math.sin(exitRad) : -Math.sin(exitRad);
+      const ty = branch === 'left' ? -Math.cos(exitRad) : Math.cos(exitRad);
       const distED = Math.hypot(D.x - E.x, D.y - E.y);
-      const lead = Math.min(52, Math.max(22, distED * 0.4));
+      const lead = Math.min(48, Math.max(20, distED * 0.36));
       const c1 = { x: E.x + tx * lead, y: E.y + ty * lead };
-      const c2 = { x: D.x - Math.min(72, Math.max(26, distED * 0.45)), y: D.y };
+      const c2 = { x: D.x, y: D.y - Math.min(72, Math.max(28, distED * 0.44)) };
 
       return (
         `M${S.x.toFixed(1)},${S.y.toFixed(1)} ` +
