@@ -209,6 +209,17 @@ body.nav-open {
   border-top: 1px solid var(--color-border);
 }
 
+.mobile-drawer-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.mobile-drawer-actions .btn {
+  width: 100%;
+  justify-content: center;
+}
+
 .mobile-social-row {
   display: flex;
   align-items: center;
@@ -289,7 +300,8 @@ body.nav-open {
   border-color: var(--color-border);
 }
 
-.btn-secondary:hover {
+.btn-secondary:hover,
+.btn-secondary[aria-current="page"] {
   background-color: var(--color-bg-subtle);
   border-color: var(--color-text-primary);
 }

@@ -284,6 +284,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+
   .hero-emblem-svg:not(.has-selection) .hero-emblem-dot .dot-rim,
   .hero-emblem-svg:not(.has-selection) .hero-emblem-dot .dot-core {
     animation: emblem-dot-pulse 2.8s ease-in-out infinite;
@@ -326,19 +327,25 @@
 }
 
 @keyframes emblem-dot-pulse {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: scale(1);
   }
+
   50% {
     transform: scale(1.12);
   }
 }
 
 @keyframes emblem-aura-pulse {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: scale(0.9);
     opacity: 0.55;
   }
+
   50% {
     transform: scale(1.18);
     opacity: 1;
@@ -562,9 +569,12 @@
 }
 
 .hero-emblem-stage[data-layout="wide"] .hero-callout-text[data-align="bottom"] {
-  width: clamp(288px, 48cqw, 448px);
-  padding: 0.9rem 1.25rem;
+  width: calc(clamp(288px, 48cqw, 448px) + 1.5cm);
+  padding: calc(0.9rem + 0.5cm) 1.25rem 0.9rem;
   font-size: clamp(0.66rem, 1.56cqw, 0.88rem);
+  --callout-from: translate(calc(-50% - 0.75cm), calc(0px - 1cm));
+  --callout-to: translate(calc(-50% - 0.75cm), calc(10px - 1cm));
+  transform: translate(calc(-50% - 0.75cm), calc(10px - 1cm));
 }
 
 .hero-callout-eyebrow {
