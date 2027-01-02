@@ -4,8 +4,8 @@
 
 /* Page Header Masthead */
 .page-masthead {
-  padding-top: clamp(8rem, 14vw, 11rem);
-  padding-bottom: clamp(3.5rem, 6vw, 5.5rem);
+  padding-top: calc(var(--header-height) + var(--safe-top) + clamp(2.5rem, 6vw, 5.5rem));
+  padding-bottom: clamp(2.5rem, 5vw, 5rem);
   background-color: var(--color-bg-base);
   background-image: 
     radial-gradient(ellipse 65% 55% at 20% 40%, rgba(255, 255, 255, 0.7) 0%, transparent 70%),
@@ -1231,37 +1231,74 @@
   color: #FFFFFF;
 }
 
-/* Responsive adjustments */
+/* Social Work responsive media */
+.social-work-video-wrap {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background: #0A1628;
+  aspect-ratio: 16 / 9;
+  max-height: 70svh;
+  width: 100%;
+}
+
+.social-work-video-wrap video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.social-work-gallery-card {
+  overflow: hidden;
+  padding: 0;
+  aspect-ratio: 4 / 3;
+}
+
+.social-work-gallery-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--transition-smooth);
+}
+
+.social-work-gallery-card:hover img {
+  transform: scale(1.03);
+}
+
+/* Responsive adjustments — Phone, Tablet (Portrait & Landscape), Laptop, Desktop */
 @media (max-width: 1024px) {
-  .about-grid-block,
-  .faculty-feature-card,
-  .faculty-feature-card--media-left,
-  .archive-card-full {
+  .about-grid-block {
     grid-template-columns: 1fr;
-  }
-  .faculty-portrait-showcase {
-    order: -1;
-    max-width: 500px;
-    width: 100%;
-    margin: 0 auto;
+    gap: 2.25rem;
   }
   .about-sticky-sidebar {
     position: static;
   }
-  .vision-mission-cards,
-  .pillars-deep-grid,
-  .what-you-build-grid,
-  .team-grid,
-  .recruitment-timeline,
-  .join-channels-grid {
-    grid-template-columns: 1fr;
-  }
   .wings-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .pillar-deep-card,
-  .pillar-deep-card-full {
-    grid-column: 1 / -1;
+}
+
+@media (max-width: 899px) {
+  .faculty-feature-card,
+  .faculty-feature-card--media-left,
+  .archive-card-full {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .faculty-portrait-showcase {
+    order: -1;
+    max-width: 360px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .what-you-build-grid,
+  .recruitment-timeline,
+  .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
   }
 }
 
@@ -1269,21 +1306,38 @@
   .archive-card {
     grid-column: span 12;
   }
+  .vision-mission-cards,
+  .join-channels-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .pillars-deep-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+  .pillar-deep-card,
+  .pillar-deep-card-full {
+    grid-column: 1 / -1;
+  }
   .form-grid {
     grid-template-columns: 1fr;
   }
   .form-group.full-width {
     grid-column: span 1;
   }
-  .wings-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 640px) {
+  .what-you-build-grid,
+  .recruitment-timeline,
+  .team-grid,
+  .wings-grid {
+    grid-template-columns: 1fr;
+  }
   .faculty-feature-card {
-    padding: clamp(1.35rem, 5vw, 2rem);
-    gap: 1.75rem;
+    padding: clamp(1.25rem, 5vw, 2rem);
+    gap: 1.5rem;
   }
   .faculty-feature-card::before,
   .faculty-corner-tick {
@@ -1307,6 +1361,7 @@
     padding-right: 0;
   }
   .faculty-portrait-showcase {
+    max-width: 300px;
     padding: 0 6px 6px 0;
   }
   .faculty-portrait-showcase::before {
@@ -1328,10 +1383,6 @@
     flex-wrap: wrap;
     font-size: 0.6rem;
   }
-  .pillars-deep-grid {
-    gap: 1.25rem;
-    margin-top: 2rem;
-  }
   .vision-card,
   .mission-card,
   .pillar-deep-card,
@@ -1341,14 +1392,15 @@
   .channel-cta-card,
   .team-member-card,
   .wing-card {
-    padding: clamp(1rem, 3.5vw, 1.75rem);
+    padding: clamp(1.1rem, 4vw, 1.75rem);
   }
   .events-filter-bar {
     gap: 0.5rem;
     padding: 1rem 0;
+    margin-bottom: 2rem;
   }
   .filter-btn {
-    min-height: 40px;
+    min-height: 44px;
     padding: 0.5rem 0.875rem;
   }
   .form-action-row > div {

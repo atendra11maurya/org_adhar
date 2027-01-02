@@ -18,7 +18,12 @@ import {
   MessageCircle,
   Instagram,
   FileText,
-  ExternalLink
+  ExternalLink,
+  Mic,
+  Wrench,
+  Handshake,
+  User,
+  Mail
 } from 'lucide';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -54,14 +59,80 @@ document.addEventListener('DOMContentLoaded', () => {
       MessageCircle,
       Instagram,
       FileText,
-      ExternalLink
+      ExternalLink,
+      Mic,
+      Wrench,
+      Handshake,
+      User,
+      Mail
     }
   });
 
-  // Mobile Navigation Drawer Controller
+  // Content-Measured Adaptive Header (prevents overlap at ANY viewport, zoom, or font size)
+  const siteHeader = document.getElementById('site-header');
+  const navContainer = siteHeader ? siteHeader.querySelector('.nav-container') : null;
   const mobileToggle = document.getElementById('mobile-toggle-btn');
   const mobileDrawer = document.getElementById('mobile-menu-drawer');
   const mobileClose = document.getElementById('mobile-close-btn');
+
+  let lastMeasuredWidth = 0;
+
+  function updateHeaderLayout(forceMeasure = false) {
+    if (!siteHeader || !navContainer) return;
+    const currentWidth = siteHeader.clientWidth;
+    const wasWide = siteHeader.classList.contains('is-wide');
+
+    // Only re-measure inline fit when currently wide, forced, or when the header grew wider
+    if (!forceMeasure && !wasWide && currentWidth <= lastMeasuredWidth) return;
+    lastMeasuredWidth = currentWidth;
+
+    siteHeader.classList.add('is-measuring');
+    siteHeader.classList.add('is-wide');
+
+    const navMenuEl = navContainer.querySelector('.nav-menu');
+    const brandEl = navContainer.querySelector('.brand-identity');
+    const actionsEl = navContainer.querySelector('.nav-actions');
+    const MIN_GAP = 16;
+
+    let fits = navContainer.scrollWidth <= navContainer.clientWidth;
+    if (fits && brandEl && navMenuEl && actionsEl) {
+      const bRect = brandEl.getBoundingClientRect();
+      const mRect = navMenuEl.getBoundingClientRect();
+      const aRect = actionsEl.getBoundingClientRect();
+      const cRect = navContainer.getBoundingClientRect();
+      const style = getComputedStyle(navContainer);
+      const padRight = parseFloat(style.paddingRight) || 0;
+      fits =
+        mRect.left - bRect.right >= MIN_GAP &&
+        aRect.left - mRect.right >= MIN_GAP &&
+        aRect.right <= cRect.right - padRight + 1;
+    }
+
+    if (!fits) {
+      siteHeader.classList.remove('is-wide');
+    } else if (mobileDrawer && mobileDrawer.classList.contains('is-open')) {
+      closeMobileMenu();
+    }
+
+    requestAnimationFrame(() => {
+      siteHeader.classList.remove('is-measuring');
+    });
+  }
+
+  // Run immediately after icons render, after web fonts load, and on container resize
+  updateHeaderLayout(true);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => updateHeaderLayout(true));
+  }
+  if ('ResizeObserver' in window && siteHeader) {
+    const headerRO = new ResizeObserver(() => updateHeaderLayout(false));
+    headerRO.observe(siteHeader);
+  }
+  window.addEventListener('orientationchange', () => {
+    setTimeout(() => updateHeaderLayout(true), 120);
+  });
+
+  // Mobile Navigation Drawer Controller
 
   function openMobileMenu() {
     if (!mobileDrawer || !mobileToggle) return;
@@ -132,12 +203,17 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Active Link Highlighting
+  // Active Link Highlighting + aria-current="page"
   const currentPath = window.location.pathname;
   document.querySelectorAll('.nav-link, .mobile-nav-link').forEach((link) => {
     const href = link.getAttribute('href');
-    if (href === currentPath || (currentPath === '/' && href === 'index.html') || (currentPath.endsWith(href) && href !== '/')) {
+    const isMatch =
+      href === currentPath ||
+      ((currentPath === '/' || currentPath === '') && href === 'index.html') ||
+      (href && href !== '/' && currentPath.endsWith(href));
+    if (isMatch) {
       link.classList.add('active');
+      link.setAttribute('aria-current', 'page');
     }
   });
 
@@ -149,34 +225,48 @@ document.addEventListener('DOMContentLoaded', () => {
   initEventsModule();
   initJoinForm();
 
-  // GSAP Cinematic Reveal Animations
+  // GSAP Cinematic Reveal Animations (safe on all screen sizes & orientations)
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!prefersReducedMotion) {
     gsap.utils.toArray('.reveal-up').forEach((elem) => {
-      gsap.from(elem, {
-        scrollTrigger: {
-          trigger: elem,
-          start: 'top 88%',
-          toggleActions: 'play none none none'
-        },
-        y: 28,
-        opacity: 0,
-        duration: 0.85,
-        ease: 'power3.out'
-      });
+      gsap.fromTo(
+        elem,
+        { y: 24, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.75,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: elem,
+            start: 'top 95%',
+            once: true
+          }
+        }
+      );
     });
 
     // Hero entrance animation
     const heroElements = document.querySelectorAll('.hero-anim-item');
     if (heroElements.length) {
       gsap.from(heroElements, {
-        y: 35,
+        y: 28,
         opacity: 0,
-        duration: 1.0,
-        stagger: 0.12,
+        duration: 0.9,
+        stagger: 0.1,
         ease: 'power3.out',
-        delay: 0.1
+        delay: 0.08,
+        clearProps: 'transform,opacity'
       });
     }
+
+    // Refresh ScrollTrigger when images load or screen resizes/rotates
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => ScrollTrigger.refresh(), 180);
+    });
+    window.addEventListener('load', () => ScrollTrigger.refresh());
   }
 });

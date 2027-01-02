@@ -19,14 +19,19 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + var(--safe-top) + 1rem);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
   min-height: 100vh;
+  min-height: 100dvh;
   background-color: var(--color-bg-base);
   background-image: radial-gradient(ellipse 90% 50% at 50% 0%, rgba(255, 255, 255, 0.45) 0%, transparent 80%);
   color: var(--color-text-primary);
-  overflow-x: hidden;
+  overflow-x: clip;
+  overflow-wrap: break-word;
   position: relative;
   font-style: normal !important;
 }
@@ -82,15 +87,36 @@ ul, ol {
   list-style: none;
 }
 
+/* Touch-friendly target sizing (WCAG 2.5.5 / 2.5.8) */
+:where(button, select, textarea, input:not([type="checkbox"], [type="radio"]), [role="button"], .filter-btn, .mobile-toggle) {
+  min-block-size: 24px;
+  min-inline-size: 24px;
+}
+
+@media (pointer: coarse) {
+  :where(button, .filter-btn, .mobile-toggle, .modal-close-btn, .btn, .mobile-nav-link, .mobile-social-link) {
+    min-block-size: 44px;
+  }
+}
+
 /* Typography Hierarchy - Clean, Upright, Modern */
 h1, h2, h3, h4, .font-display {
   font-family: var(--font-sans);
   font-weight: 300;
   font-style: normal !important;
   line-height: 1.12;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
   color: var(--color-text-primary);
   overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+p, li, blockquote {
+  text-wrap: pretty;
+}
+
+:where(a[href^="mailto:"], a[href^="http"]) {
+  overflow-wrap: anywhere;
 }
 
 .font-serif {
@@ -165,8 +191,8 @@ h1, h2, h3, h4, .font-display {
   max-width: var(--max-width);
   margin-left: auto;
   margin-right: auto;
-  padding-left: var(--gutter);
-  padding-right: var(--gutter);
+  padding-left: max(var(--gutter), var(--safe-left));
+  padding-right: max(var(--gutter), var(--safe-right));
 }
 
 .container-narrow {
@@ -174,8 +200,8 @@ h1, h2, h3, h4, .font-display {
   max-width: var(--max-width-narrow);
   margin-left: auto;
   margin-right: auto;
-  padding-left: var(--gutter);
-  padding-right: var(--gutter);
+  padding-left: max(var(--gutter), var(--safe-left));
+  padding-right: max(var(--gutter), var(--safe-right));
 }
 
 .grid-12 {
@@ -184,10 +210,48 @@ h1, h2, h3, h4, .font-display {
   gap: clamp(1rem, 2vw, 2rem);
 }
 
+.grid-2-col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.25rem, 2.5vw, 2.25rem);
+  align-items: stretch;
+}
+
+@media (min-width: 640px) {
+  .grid-2-col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.grid-3-col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.25rem, 2.25vw, 2rem);
+  align-items: stretch;
+}
+
+@media (min-width: 600px) {
+  .grid-3-col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .grid-3-col {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.grid-2-col > *,
+.grid-3-col > *,
+.grid-12 > * {
+  min-width: 0;
+}
+
 /* Section Spacing - Airy, Breathable */
 .section {
-  padding-top: clamp(4.5rem, 8vw, 8.5rem);
-  padding-bottom: clamp(4.5rem, 8vw, 8.5rem);
+  padding-top: clamp(3rem, 7vw, 7.5rem);
+  padding-bottom: clamp(3rem, 7vw, 7.5rem);
   position: relative;
 }
 

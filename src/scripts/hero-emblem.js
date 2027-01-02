@@ -62,7 +62,7 @@ const CENTER = 300;
 const R_DOT = 283; // exact orbital scope track radius
 const BASE_SPEED = 6; // degrees / second (one slow revolution per minute)
 const HOVER_FACTOR = 0.3; // ease off when aiming at a leaf or dot so it is easy to click
-const NARROW_QUERY = '(max-width: 1199px)';
+const NARROW_QUERY = '(max-width: 1199px), (max-height: 540px)';
 
 // ---------------------------------------------------------------------------
 // Tactile Mechanical Watch-Bezel / Optical-Dial Click Synthesizer (Web Audio)
